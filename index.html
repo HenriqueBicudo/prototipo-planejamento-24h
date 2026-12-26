@@ -60,7 +60,7 @@ h1,h2,h3{margin:0}
 /* pages */
 .pg{padding:32px;max-width:1216px;width:100%;display:flex;flex-direction:column;gap:24px}
 .ph{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.ph .t{flex:1}
+.ph .t{flex:1 1 320px;min-width:0}
 h1{font-family:'Afacad Flux',sans-serif;font-weight:700;font-size:36px;line-height:42px;letter-spacing:-.5px}
 .ph .t p{color:var(--mut);font-size:15px;margin-top:2px}
 h2{font-family:'Afacad Flux',sans-serif;font-weight:700;font-size:22px;line-height:28px;letter-spacing:-.2px}
@@ -70,7 +70,7 @@ h3{font-size:16px;font-weight:600;line-height:22px}
 .aside>div{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .aside>div:last-child{border-bottom:0;margin-bottom:0}
 .sec{display:flex;flex-direction:column;gap:14px}
-.sech{display:flex;align-items:baseline;gap:12px}
+.sech{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.sech h2{white-space:nowrap}
 .sech .link{margin-left:auto}
 .link{color:var(--link);font-weight:600;font-size:13px;background:none;border:0;padding:0;display:inline-flex;gap:4px;align-items:center}
 .link:hover{text-decoration:underline}
@@ -90,7 +90,7 @@ h3{font-size:16px;font-weight:600;line-height:22px}
 .chip{display:inline-flex;align-items:center;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;line-height:18px}
 .tag{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap;line-height:20px;background:var(--soft);color:var(--mut)}
 .tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.or{background:var(--actbg);color:var(--act)}.tag.wn{background:var(--warnbg);color:var(--warn)}
-.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{white-space:nowrap;flex:none}
 .tabs button{background:none;border:0;padding:10px 0;color:var(--mut);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button.on{color:var(--ink);font-weight:600;border-color:var(--acc)}
 .seg{display:inline-flex;background:var(--soft);border-radius:8px;padding:3px}
@@ -99,7 +99,7 @@ h3{font-size:16px;font-weight:600;line-height:22px}
 .fil{display:flex;gap:6px;flex-wrap:wrap}
 .fil button{border:1px solid var(--line);background:var(--sf);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--mut)}
 .fil button.on{border-color:var(--ink);color:var(--ink);font-weight:600}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.grid2.g3{grid-template-columns:1fr 1fr 1fr}
 .fld{display:flex;flex-direction:column;gap:6px}
 .fld label{font-size:13px;font-weight:600}
 .fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:8px;background:var(--sf);padding:9px 12px;width:100%}
@@ -264,9 +264,9 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
 .obra .oh{display:flex;gap:14px;align-items:center;padding:16px}
 .cover{width:44px;height:60px;border-radius:4px;flex:none;display:grid;place-items:end center;padding-bottom:6px;color:#fff;font-size:9px;font-weight:600;text-align:center;line-height:10px}
 .parts{border-top:1px solid var(--line)}
-.part{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.part{display:flex;gap:6px 12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}.part .g{flex:1 1 140px}
 .part:last-child{border-bottom:0}
-.part .g{flex:1}
+.part .g{flex:1 1 140px}
 /* mentor */
 .al{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -289,6 +289,22 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
  .wgrid{display:flex;overflow-x:auto}.wgrid .c{min-width:150px}
  .stats{gap:20px}
  .proto{display:none}
+ .ph{align-items:flex-start}.ph .t{flex-basis:100%}
+ .cols>.aside .chart{max-width:480px}
+ .grid2.g3{grid-template-columns:1fr 1fr}.grid2.g3>:last-child{grid-column:1/-1}
+ .tsk .tm{font-size:12px;line-height:16px}
+}
+@media (max-width:600px){
+ .drops3{grid-template-columns:1fr!important}.drops3 .drop{flex-direction:row!important;text-align:left!important;gap:12px}
+ .stack-sm table,.stack-sm thead,.stack-sm tbody,.stack-sm tr,.stack-sm td{display:block;width:100%}
+ .stack-sm thead{display:none}
+ .stack-sm tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .stack-sm td{padding:0!important;border:0!important}
+ .stack-sm td:first-child,.stack-sm td[colspan]{grid-column:1/-1}
+ .stack-sm select,.stack-sm input{width:100%!important;min-width:0!important}
+ .stack-sm td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);margin-bottom:3px}
+ .sech .seg{margin-left:0!important}
+ .hero{padding:20px}
 }
 </style>
 </head>
@@ -495,7 +511,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
         </div>
         <div class="note gr"><span class="ic">calculate</span><span><b style="color:var(--ink)">55% de acertos · 45% de erros.</b> Passou de 40% de erro: esse assunto vai para a Lista de revisão.</span></div>
         <div class="fld"><label>Para cada erro, o tipo de questão e o motivo</label></div>
-        <div class="tblw"><table><thead><tr><th>Erro</th><th>Tipo de questão</th><th>Motivo</th></tr></thead><tbody id="objErr"></tbody></table></div>
+        <div class="tblw stack-sm"><table><thead><tr><th>Erro</th><th>Tipo de questão</th><th>Motivo</th></tr></thead><tbody id="objErr"></tbody></table></div>
         <div><button class="btn" data-toast="Registro salvo.">Salvar registro</button></div>
       </div>
 <div class="sec"><div class="sech"><h2>Sua evolução</h2><span class="sm mut">% de acertos por dia</span><div class="seg" style="margin-left:auto" data-evo="obj"><button class="on" data-m="g">Geral</button><button data-m="s">Por disciplina</button></div></div><div class="chart" id="evo-obj"></div><div class="lgd" id="lgd-obj"></div></div>
@@ -518,14 +534,14 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
     <div class="sec">
       <div class="panel sec"><h3>Enviar simulado</h3>
         <div class="fld"><label>Simulado</label><input value="Fuvest 2023 · 1ª fase"></div>
-        <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="drops3 grid2" style="grid-template-columns:1fr 1fr 1fr">
           <div class="drop" style="flex-direction:column;text-align:center;padding:14px"><span class="ic">description</span><span class="sm"><b style="color:var(--ink)">Prova em branco</b><br>PDF</span></div>
           <div class="drop" style="flex-direction:column;text-align:center;padding:14px"><span class="ic">checklist</span><span class="sm"><b style="color:var(--ink)">Seu gabarito</b><br>o que você marcou</span></div>
           <div class="drop" style="flex-direction:column;text-align:center;padding:14px"><span class="ic">fact_check</span><span class="sm"><b style="color:var(--ink)">Gabarito oficial</b><br>PDF ou foto</span></div>
         </div>
-        <div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><div class="fld"><label>Total de questões</label><input value="90"></div><div class="fld"><label>Questões que você acertou</label><input value="69"></div><div class="fld"><label>Resultado</label><p style="padding:9px 0"><b>77%</b> <span class="sm mut">de acertos · 21 erros</span></p></div></div>
+        <div class="grid2 g3"><div class="fld"><label>Total de questões</label><input value="90"></div><div class="fld"><label>Questões que você acertou</label><input value="69"></div><div class="fld"><label>Resultado</label><p style="padding:9px 0"><b>77%</b> <span class="sm mut">de acertos · 21 erros</span></p></div></div>
         <div class="fld"><label>Cada questão errada</label></div>
-        <div class="tblw"><table><thead><tr><th>Questão</th><th>Matéria</th><th>Assunto</th><th>Motivo</th></tr></thead><tbody id="simMot"></tbody></table></div>
+        <div class="tblw stack-sm"><table><thead><tr><th>Questão</th><th>Matéria</th><th>Assunto</th><th>Motivo</th></tr></thead><tbody id="simMot"></tbody></table></div>
         <div class="fld"><label>Comentário <span class="mut" style="font-weight:400">(opcional)</span></label><textarea placeholder="Como foi a prova? Faltou tempo?"></textarea></div>
         <div><button class="btn" data-toast="Simulado enviado ao Rafael.">Enviar simulado</button></div>
       </div>
@@ -638,7 +654,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
   <div class="cols">
     <div class="sec">
       <div class="panel" style="background:var(--actbg);border-color:#F7C8AE;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-        <span class="av rf">RM</span><div style="flex:1"><p class="sm" style="color:var(--act)">Próximo encontro · em 2 dias</p><h3>Quinta, 10 de dezembro · 18:00 às 19:00</h3><p class="sm mut">Já está na sua agenda. O link abre 10 minutos antes.</p></div>
+        <span class="av rf">RM</span><div style="flex:1 1 220px"><p class="sm" style="color:var(--act)">Próximo encontro · em 2 dias</p><h3>Quinta, 10 de dezembro · 18:00 às 19:00</h3><p class="sm mut">Já está na sua agenda. O link abre 10 minutos antes.</p></div>
         <button class="btn" data-toast="No sistema real, abre o Google Meet."><span class="ic">videocam</span>Entrar no Google Meet</button>
       </div>
       <div class="sec"><div class="sech"><h2>Agendar o próximo</h2></div>
@@ -779,7 +795,8 @@ function renderCR(){$('#crList').innerHTML=CR.map((t,i)=>{const st=t[3];const cl
 CR.forEach(t=>{if(t[0]!=='now')t[7]=t[3]==='f'||t[3]==='h'?'p':t[3]});renderCR();
 const WG=[[['06:30','Citologia','Biologia','f'],['14:00','Estequiometria','Química','f'],['16:00','Simulado ENEM · 1º dia','Geral','f']],[['06:30','Genética','Biologia','f'],['07:30','Funções orgânicas','Química','h'],['08:30','Funções exponenciais','Matemática','n'],['10:15','Cinemática','Física',''],['14:00','Redação Fuvest','Redação','']],[['06:30','Logaritmos','Matemática',''],['14:00','Literatura: O cortiço, cap. 5–8','Literatura',''],['imp','13:00 – 18:00','Consulta médica']],[['06:30','Ecologia','Biologia',''],['14:00','Termoquímica','Química',''],['mt','18:00','Encontro com o Rafael']],[['06:30','Dinâmica','Física',''],['14:00','Discursivas Unicamp','Química',''],['16:00','Revisão: Funções','Matemática','']],[['08:00','Simulado Fuvest','Geral','']],[]];
 function dayPct(d){const t=d.filter(x=>x[0]!=='imp'&&x[0]!=='mt');if(!t.length)return null;return Math.round(t.reduce((a,x)=>a+(x[3]==='f'?1:x[3]==='h'?.5:0),0)/t.length*100)}
-function bars(vals,labels){const W=560,H=200,l=34,r=10,t=16,b=28,iw=W-l-r,ih=H-t-b,n=vals.length,bw=iw/n*.56;const y=v=>t+ih-(v/100)*ih;let g='';for(let k=0;k<=4;k++){const v=25*k;g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#ECEAE7"/><text x="${l-6}" y="${y(v)+4}" font-size="11" fill="#71717A" text-anchor="end">${v}%</text>`}
+const CW=()=>innerWidth<600?Math.max(300,Math.min(560,innerWidth-32)):560;
+function bars(vals,labels){const W=CW(),H=200,l=34,r=10,t=16,b=28,iw=W-l-r,ih=H-t-b,n=vals.length,bw=iw/n*.56;const y=v=>t+ih-(v/100)*ih;let g='';for(let k=0;k<=4;k++){const v=25*k;g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#ECEAE7"/><text x="${l-6}" y="${y(v)+4}" font-size="11" fill="#71717A" text-anchor="end">${v}%</text>`}
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Produtividade por dia">${g}${vals.map((v,i)=>{const cx=l+iw/n*(i+.5);return v==null?`<text x="${cx}" y="${y(0)-6}" font-size="11" fill="#A1A1AA" text-anchor="middle">—</text>`:`<rect x="${cx-bw/2}" y="${y(v)}" width="${bw}" height="${Math.max(ih-(y(v)-t),1)}" rx="4" fill="${i===1?'#F66018':'#F3B08F'}"/><text x="${cx}" y="${y(v)-6}" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">${v}%</text>`}).join('')}${labels.map((s,i)=>`<text x="${l+iw/n*(i+.5)}" y="${H-8}" font-size="11" fill="#71717A" text-anchor="middle">${s}</text>`).join('')}</svg>`}
 function renderWG(){$('#wgrid').innerHTML=WG.map((d,i)=>`<div class="c"><div class="hd ${i===1?'on':''}"><span>${WK[i][0]}</span><span>${WK[i][1]}/12</span></div><div class="its">${d.map((x,j)=>x[0]==='imp'?`<div class="wi imp"><div><b>Imprevisto</b>${x[1]}<br>${x[2]}</div></div>`:x[0]==='mt'?`<div class="wi mt"><div><b>${x[1]}</b>${x[2]}</div></div>`:`<div class="wi" style="border-color:${SC[x[2]]}"><button class="cb wcb ${x[3]==='f'?'on':x[3]==='h'?'pa':x[3]==='n'?'x':''}" data-w="${i}-${j}" aria-label="Marcar tarefa"></button><div><b>${x[0]}</b>${x[1]}</div></div>`).join('')||'<span class="xs mut">Descanso</span>'}</div></div>`).join('');
  const P=WG.map((d,i)=>i<=1?dayPct(d):null);$('#prodChart').innerHTML=bars(P,WK.map(w=>w[0]));const v=P.filter(x=>x!=null);$('#prodAvg').textContent=Math.round(v.reduce((a,b)=>a+b,0)/v.length)+'%'}
@@ -788,11 +805,11 @@ const DPREV=[['Segunda, 7/12',100,''],['Domingo, 6/12',67,'1 imprevisto'],['Sáb
 $('#dprev').innerHTML=DPREV.map(d=>`<div class="dpct"><span class="sm">${d[0]}${d[2]?` <span class="bad xs">· ${d[2]}</span>`:''}</span><b class="sm" style="text-align:right;color:${d[1]>=80?'var(--ok)':d[1]>=60?'var(--ink)':'var(--bad)'}">${d[1]}%</b><div class="bar"><i style="width:${d[1]}%;background:${d[1]>=80?'#15803D':d[1]>=60?'#F66018':'#BA1A1A'}"></i></div></div>`).join('');
 
 // Gráficos
-function line(pts,labels,opt={}){const W=opt.w||560,H=opt.w?190:200,l=34,r=10,t=10,b=28,max=opt.max||100,iw=W-l-r,ih=H-t-b;const x=i=>l+(pts.length===1?iw/2:i*iw/(pts.length-1)),y=v=>t+ih-(v/max)*ih;
+function line(pts,labels,opt={}){const W=opt.w||CW(),H=opt.w?190:200,l=34,r=10,t=10,b=28,max=opt.max||100,iw=W-l-r,ih=H-t-b;const x=i=>l+(pts.length===1?iw/2:i*iw/(pts.length-1)),y=v=>t+ih-(v/max)*ih;
 let g='';for(let k=0;k<=4;k++){const v=max*k/4;g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#ECEAE7"/><text x="${l-6}" y="${y(v)+4}" font-size="11" fill="#71717A" text-anchor="end">${Math.round(v)}${opt.u??'%'}</text>`}
 const p=pts.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
 return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.label||'Gráfico'}">${g}<polyline points="${p}" fill="none" stroke="${opt.c||'#F66018'}" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===pts.length-1?4.5:3}" fill="${i===pts.length-1?(opt.c||'#F66018'):'#fff'}" stroke="${opt.c||'#F66018'}" stroke-width="2"/>`).join('')}<text x="${x(pts.length-1)}" y="${y(pts[pts.length-1])-10}" font-size="12" font-weight="600" text-anchor="end" fill="#18181B">${pts[pts.length-1]}${opt.u??'%'}</text>${labels.map((s,i)=>`<text x="${x(i)}" y="${H-8}" font-size="11" fill="#71717A" text-anchor="middle">${s}</text>`).join('')}</svg>`}
-function lines(series,labels,opt={}){const W=560,H=220,l=34,r=14,t=14,b=28,iw=W-l-r,ih=H-t-b,n=labels.length;const x=i=>l+i*iw/(n-1),y=v=>t+ih-(v/100)*ih;
+function lines(series,labels,opt={}){const W=CW(),H=220,l=34,r=14,t=14,b=28,iw=W-l-r,ih=H-t-b,n=labels.length;const x=i=>l+i*iw/(n-1),y=v=>t+ih-(v/100)*ih;
 let g='';for(let k=0;k<=4;k++){const v=25*k;g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#ECEAE7"/><text x="${l-6}" y="${y(v)+4}" font-size="11" fill="#71717A" text-anchor="end">${v}%</text>`}
 const sr=series.map(s=>`<polyline points="${s.p.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="${s.c}" stroke-width="${series.length>1?2:2.5}" stroke-linejoin="round"/>${s.p.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===n-1?4:2.5}" fill="${i===n-1?s.c:'#fff'}" stroke="${s.c}" stroke-width="2"><title>${s.n}: ${v}%</title></circle>`).join('')}`).join('');
 const last=series.length===1?`<text x="${x(n-1)}" y="${y(series[0].p[n-1])-10}" font-size="12" font-weight="600" text-anchor="end" fill="#18181B">${series[0].p[n-1]}%</text>`:'';
@@ -822,7 +839,7 @@ $('#disCor').innerHTML=[['Unicamp 2024 · Química · questão 1','4 de 4'],['Un
 // Objetivas
 const sel=(o,s)=>`<select style="border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:#fff">${o.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select>`;
 const TIP=['V ou F','Somatória','Alternativa única','Associação'],MOT=['Conteúdo','Interpretação','Atenção','Tempo'];
-$('#objErr').innerHTML=[['V ou F','Conteúdo'],['Alternativa única','Atenção'],['Somatória','Conteúdo']].map((e,i)=>`<tr><td class="b">Erro ${i+1}</td><td>${sel(TIP,e[0])}</td><td>${sel(MOT,e[1])}</td></tr>`).join('')+'<tr><td colspan="3" class="sm mut">+ 6 erros</td></tr>';
+$('#objErr').innerHTML=[['V ou F','Conteúdo'],['Alternativa única','Atenção'],['Somatória','Conteúdo']].map((e,i)=>`<tr><td class="b">Erro ${i+1}</td><td data-l="Tipo de questão">${sel(TIP,e[0])}</td><td data-l="Motivo">${sel(MOT,e[1])}</td></tr>`).join('')+'<tr><td colspan="3" class="sm mut">+ 6 erros</td></tr>';
 $('#objHoje').innerHTML=[['Biologia','Genética › Leis de Mendel',15,13],['Química','Orgânica › Funções',12,9]].map(r=>`<tr><td>${subj(r[0])} <span class="sm">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td class="b ${r[3]/r[2]>=.6?'ok':'bad'}">${Math.round(r[3]/r[2]*100)}%</td></tr>`).join('');
 const OH=[['07/12','Matemática','Funções › Exponencial',20,11],['07/12','Física','Cinemática › MRUV',15,9],['06/12','Biologia','Ecologia › Cadeias alimentares',20,17],['05/12','Química','Estequiometria › Rendimento',12,7],['05/12','Português','Interpretação de texto',10,8],['04/12','Matemática','Funções › Logarítmica',18,12],['03/12','Biologia','Genética › Leis de Mendel',15,11]];
 $('#objHist').innerHTML=OH.map((r,i)=>`<tr><td class="mono" style="${i&&OH[i-1][0]===r[0]?'color:transparent':''}">${r[0]}</td><td>${subj(r[1])} <span class="sm">${r[2]}</span></td><td>${r[3]}</td><td>${r[4]}</td><td class="b ${r[4]/r[3]>=.6?'ok':'bad'}">${Math.round(r[4]/r[3]*100)}%</td></tr>`).join('');
@@ -831,7 +848,7 @@ $('#objMot').innerHTML=hb([['Conteúdo',44,'#18181B'],['Atenção',30,'#52525B']
 
 // Simulados
 const MAT=['Biologia','Química','Física','Matemática','Português','História','Geografia','Inglês'];
-$('#simMot').innerHTML=[[12,'Atenção','Biologia','Genética'],[27,'Conteúdo','Física','Cinemática'],[41,'Interpretação','Português','Interpretação de texto'],[68,'Tempo','Matemática','Funções exponenciais']].map(r=>`<tr><td class="b" style="white-space:nowrap">Questão ${r[0]}</td><td>${sel(MAT,r[2])}</td><td><input value="${r[3]}" style="border:1px solid var(--line);border-radius:6px;padding:4px 8px;width:100%;min-width:130px"></td><td>${sel(MOT,r[1])}</td></tr>`).join('')+'<tr><td colspan="4" class="sm mut">+ 17 questões erradas</td></tr>';
+$('#simMot').innerHTML=[[12,'Atenção','Biologia','Genética'],[27,'Conteúdo','Física','Cinemática'],[41,'Interpretação','Português','Interpretação de texto'],[68,'Tempo','Matemática','Funções exponenciais']].map(r=>`<tr><td class="b" style="white-space:nowrap">Questão ${r[0]}</td><td data-l="Matéria">${sel(MAT,r[2])}</td><td data-l="Assunto"><input value="${r[3]}" style="border:1px solid var(--line);border-radius:6px;padding:4px 8px;width:100%;min-width:130px"></td><td data-l="Motivo">${sel(MOT,r[1])}</td></tr>`).join('')+'<tr><td colspan="4" class="sm mut">+ 17 questões erradas</td></tr>';
 $('#simHist').innerHTML=[['Fuvest 2023 · 1ª fase','07/12','69 de 90','Corrigido','ok'],['Unicamp 2024 · 1ª fase','29/11','50 de 72','Corrigido','ok'],['Fuvest 2022 · 1ª fase','21/11','62 de 90','Corrigido','ok']].map(r=>`<tr><td class="b">${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td><span class="tag ${r[4]}">${r[3]}</span></td></tr>`).join('');
 
 $('#simDisc').innerHTML=hb([['Biologia',93],['Português',83],['Química',75],['Matemática',70],['Física',58]]);
@@ -864,8 +881,9 @@ ves('fuv');
 
 // Desempenho
 const DES=[['Acertos sobre o total · simulados',[61,64,69,69,77],['21/11','23/11','29/11','01/12','07/12'],[['Biologia',93],['Português',83],['Química',75],['Matemática',70],['Física',58]]],['Acertos sobre o total · objetivas',[60,63,61,66,68],['sem 1','sem 2','sem 3','sem 4','sem 5'],[['Biologia',82],['Química',71],['Matemática',60],['Física',55]]],['Nota sobre o total · discursivas',[66,73,70,72,71],['out','nov','nov','dez','dez'],[['Biologia',84],['Química',75],['Física',58]]],['Nota sobre o total · redação',[64,70,68,76,82],['out','out','nov','nov','dez'],[['Dissertativo',84,'#9F1239'],['Artigo de opinião',76,'#BE185D'],['Carta',70,'#F43F5E']]]];
-function des(i){const d=DES[i];$('#desT').textContent=d[0];$('#desChart').innerHTML=line(d[1],d[2],{label:d[0]});$('#desBT').textContent=i===3?'Por gênero textual':'Por matéria';$('#desBars').innerHTML=hb(d[3]);}
+let desI=0;function des(i){desI=i;const d=DES[i];$('#desT').textContent=d[0];$('#desChart').innerHTML=line(d[1],d[2],{label:d[0]});$('#desBT').textContent=i===3?'Por gênero textual':'Por matéria';$('#desBars').innerHTML=hb(d[3]);}
 des(0);
+matchMedia('(max-width:599px)').addEventListener('change',()=>{document.querySelectorAll('[data-evo]').forEach(g=>evo(g.dataset.evo,g.querySelector('.on').dataset.m));des(desI);renderWG()});
 
 // Mensagens
 $('#wave').innerHTML=[6,10,16,9,20,14,22,12,8,18,24,15,10,6,12,19,9,14,7,11,16,8].map(h=>`<i style="height:${h}px"></i>`).join('');
