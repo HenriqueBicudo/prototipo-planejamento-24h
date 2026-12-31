@@ -2,7 +2,7 @@
 
 Protótipo navegável, sem nada funcional: os dados são exemplos e nada é salvo.
 
-**Versão congelada em 31/12/2026** (tag `v1-congelado`). Daqui para frente, pedidos novos entram como escopo, não direto no protótipo.
+**Versão congelada em 31/12/2026** (branch `v1-congelado` no GitHub). Daqui para frente, pedidos novos entram como escopo, não direto no protótipo.
 
 Link: https://henriquebicudo.github.io/prototipo-planejamento-24h/
 
