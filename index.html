@@ -186,6 +186,32 @@ td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:m
 .lgd{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
 .lgd span{display:inline-flex;align-items:center;gap:6px}.lgd i{width:10px;height:3px;border-radius:2px;display:inline-block}.lgd b{color:var(--ink)}
 /* novos */
+.mhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mhead .g{flex:1 1 260px;display:flex;flex-direction:column;gap:4px}
+.mw .wi{cursor:pointer;position:relative}
+.mw .wi:hover{outline:1px solid #D4D4D8}
+.mw .wi .stt{display:block;margin-top:4px;font-size:11px;font-weight:600}
+.mw .wi.f{background:#EEF6F1}.mw .wi.f .stt{color:var(--ok)}
+.mw .wi.h{background:#FEF6E7}.mw .wi.h .stt{color:var(--warn)}
+.mw .wi.n{background:#FDECEA}.mw .wi.n .stt{color:var(--bad)}
+.mw .wi .why{display:block;font-size:11px;color:var(--ink);margin-top:2px;font-style:italic}
+.addt{border:1px dashed #D4D4D8;border-radius:8px;background:none;color:var(--mut);font-size:12px;padding:6px;display:flex;gap:4px;align-items:center;justify-content:center}
+.addt:hover{color:var(--act);border-color:var(--acc)}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.alert>.ic{margin-top:1px}
+.mlist .row .x{background:none;border:0;color:var(--mut2);display:grid;place-items:center;padding:4px;border-radius:6px}
+.mlist .row .x:hover{background:var(--soft);color:var(--bad)}
+.addrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.addrow input{flex:1 1 220px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--sf)}
+.paper{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-height:260px;display:flex;flex-direction:column;gap:9px}
+.paper i{display:block;height:8px;border-radius:4px;background:#ECEAE7}
+.paper .lbl{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px;display:flex;gap:6px;align-items:center}
+.ctoggle{display:flex;flex-wrap:wrap;gap:8px}.ctoggle button{border:1px solid var(--line);background:var(--sf);border-radius:99px;padding:4px 12px;font-size:13px}.ctoggle button.on{border-color:var(--acc);background:var(--actbg);color:var(--act);font-weight:600}
+.slot{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+tr.clk{cursor:pointer}tr.clk:hover td{background:#FBFAF8}
+.mgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;align-items:start}.mgrid h3{margin-bottom:6px}
+@media (max-width:1100px){.mgrid{grid-template-columns:1fr}}
+.slot>span:nth-child(2){display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.app.mentor .logo{background:var(--ink);color:#fff}
 .sel2{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:#fff;width:100%;min-width:130px;max-width:280px;text-overflow:ellipsis}
 .sortb{margin-left:0}
 .cnt2{font-family:'Source Code Pro',monospace;font-weight:600}
@@ -293,6 +319,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
  .wgrid{display:flex;overflow-x:auto}.wgrid .c{min-width:150px}
  .stats{gap:20px}
  .proto{display:none}
+ .slot{grid-template-columns:1fr auto}.slot>:nth-child(2){grid-column:1/-1;grid-row:2}
  .ph{align-items:flex-start}.ph .t{flex-basis:100%}
  .cols>.aside .chart{max-width:480px}
  .grid2.g3{grid-template-columns:1fr 1fr}.grid2.g3>:last-child{grid-column:1/-1}
@@ -315,9 +342,9 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
 <body>
 <div class="app" id="app">
 <aside class="side" aria-label="Menu">
-  <div class="brand"><div class="logo"><span class="ic">schedule</span></div><div><b>Planejamento 24h</b><span>Área do aluno</span></div></div>
+  <div class="brand"><div class="logo"><span class="ic">schedule</span></div><div><b>Planejamento 24h</b><span id="area">Área do aluno</span></div></div>
   <nav class="nav" id="nav"></nav>
-  <div class="sfoot"><a href="#mentor"><span class="ic">supervisor_account</span>Ver como mentor</a></div>
+  <div class="sfoot" id="sfoot"><a href="#m-alunos"><span class="ic">supervisor_account</span>Ver como mentor</a></div>
 </aside>
 <div class="main">
 <header class="top">
@@ -325,7 +352,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
   <span class="date" id="tdate">Terça-feira, 8 de dezembro</span>
   <div class="r">
     <a class="icb" href="#notificacoes" aria-label="Notificações"><span class="ic">notifications</span><span class="d"></span></a>
-    <a class="me" href="#ajustes"><span class="av">AM</span><div><b>Ana Martins</b><span>Medicina</span></div></a>
+    <a class="me" href="#ajustes" id="meBox"><span class="av">AM</span><div><b>Ana Martins</b><span>Medicina</span></div></a>
   </div>
 </header>
 
@@ -335,7 +362,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
     <svg width="230" height="150" viewBox="0 0 230 150" aria-hidden="true"><circle cx="168" cy="122" r="62" fill="#EA580C"/><ellipse cx="164" cy="120" rx="104" ry="20" transform="rotate(-14 164 120)" fill="none" stroke="#FDBA8C" stroke-width="2"/><circle cx="72" cy="36" r="4" fill="#FDBA8C"/></svg>
     <div class="in">
       <div><p class="dt">Terça, 8 de dezembro</p><h1>Bom dia, Ana</h1></div>
-      <div class="msg"><span class="av s rf">RM</span><p><b>Rafael:</b> Hoje o foco é Funções exponenciais. Se travar, anota a questão e leva pro encontro de quinta.</p><a href="#noticias">Ver notícias</a></div>
+      <div class="msg"><span class="av s rf">RM</span><p><b>Rafael:</b> Hoje o foco é Função exponencial. Se travar, anota a questão e leva pro encontro de quinta.</p><a href="#noticias">Ver notícias</a></div>
     </div>
   </div>
   <div class="stats">
@@ -357,7 +384,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
           </div>
           <div class="tmr" id="tmr"><span class="sm mut">tempo restante</span><b id="tmrV">35:00</b><div class="bar"><i id="tmrB" style="width:42%"></i></div><span class="xs mut">acaba às 11:15</span></div>
         </div>
-        <div class="nxt"><span>Feita: <b>Genética</b> · Em parte: <b>Funções orgânicas</b></span><span>Depois: <b>14:00 Redação, modelo Fuvest</b></span><span class="bad">1 não feita: Funções exponenciais</span></div>
+        <div class="nxt"><span>Feita: <b>Genética</b> · Em parte: <b>Funções oxigenadas</b></span><span>Depois: <b>14:00 Redação, modelo Fuvest</b></span><span class="bad">1 não feita: Função exponencial</span></div>
       </div>
       <div class="sec">
         <div class="sech"><h2>Metas do dia</h2><span class="sm mut">escritas pelo Rafael para hoje</span></div>
@@ -742,17 +769,153 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
 </section>
 
 <!-- MENTOR -->
-<section class="pg" data-r="mentor" hidden>
-  <div class="note gr"><span class="ic">visibility</span><span>Prévia da tela inicial do <b style="color:var(--ink)">mentor</b>. Ao clicar num aluno, ele vê as mesmas abas do aluno, com as ferramentas de correção e montagem de cronograma. <a class="link" href="#principal">Voltar para a área do aluno</a></span></div>
-  <div class="ph"><div class="t"><h1>Meus alunos</h1><p>Rafael Mendes · 5 alunos</p></div><button class="btn" data-toast="No sistema real, abre o mural para publicar.">Publicar notícia</button></div>
+<!-- ===================== MENTOR ===================== -->
+<section class="pg" data-r="m-alunos" hidden>
+  <div class="ph"><div class="t"><h1>Meus alunos</h1><p>Rafael Mendes · 5 alunos</p></div><button class="btn gh" data-open="dlgNews"><span class="ic">campaign</span>Publicar notícia</button></div>
   <div class="stats">
     <div class="stat"><b class="bad">2</b><span>imprevistos novos</span></div>
     <div class="stat"><b>5</b><span>envios para corrigir</span></div>
     <div class="stat"><b>3</b><span>mensagens sem resposta</span></div>
     <div class="stat"><b>2</b><span>sem checklist ou objetivas hoje</span></div>
   </div>
-  <div class="tblw"><table><thead><tr><th>Aluno</th><th>Cronograma</th><th>Para corrigir</th><th>Mensagens</th><th>Hoje</th><th>Encontro</th></tr></thead><tbody id="menTbl"></tbody></table></div>
+  <div class="cols">
+    <div class="sec"><div class="tblw"><table><thead><tr><th>Aluno</th><th>Cronograma</th><th>Para corrigir</th><th>Mensagens</th><th>Hoje</th><th>Encontro</th></tr></thead><tbody id="menTbl"></tbody></table></div>
+      <p class="sm mut">Clique num aluno para abrir a ficha. No protótipo, só a ficha da Ana está montada.</p></div>
+    <div class="aside">
+      <div><h3>Precisa de você hoje</h3>
+        <div class="alert"><span class="ic bad">report</span><div class="sm"><b>Ana</b> relatou imprevisto na quarta, 13:00–18:00 (consulta médica). 2 tarefas para remanejar.<br><a class="link" href="#m-aluno">Ajustar cronograma</a></div></div>
+        <div class="alert"><span class="ic" style="color:var(--warn)">schedule</span><div class="sm"><b>Lucas</b> mudou 3 tarefas de horário hoje.<br><button class="link" data-toast="No protótipo, só a ficha da Ana está montada.">Ver alterações</button></div></div>
+        <div class="alert" style="border:0"><span class="ic">edit_note</span><div class="sm"><b>Correção da Ana</b> voltou da professora. Falta devolver.<br><a class="link" href="#m-corrigir">Devolver correção</a></div></div>
+      </div>
+      <div><h3>Próximos encontros</h3><div class="cmp"><span class="av xs">AM</span><span class="sm">Qui 10/12 · 18:00 · Ana</span></div><div class="cmp"><span class="av xs c2">JP</span><span class="sm">Sex 11/12 · 17:00 · Júlia</span></div><div class="cmp"><span class="av xs c4">MC</span><span class="sm">Seg 14/12 · 19:00 · Marina</span></div><a class="link" href="#m-agenda">Ver agenda</a></div>
+    </div>
+  </div>
 </section>
+
+<section class="pg" data-r="m-aluno" hidden>
+  <a class="link sm" href="#m-alunos" style="align-self:flex-start">← Meus alunos</a>
+  <div class="mhead">
+    <span class="av l">AM</span>
+    <div class="g"><h1 style="margin:0">Ana Martins</h1><span class="sm mut">Medicina · Fuvest, Unicamp e UEL · sua aluna desde 03/11</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag or">Iniciante → Com base</span><span class="tag">1º simulado: 62%</span><span class="tag">Perfil regrado · foco de manhã</span></span></div>
+    <button class="btn gh" data-toast="No sistema real, abre a conversa com a Ana."><span class="ic">chat_bubble</span>Mensagem</button>
+  </div>
+  <div class="tabs" data-tabs="mal"><button class="on" data-mt="0">Semana</button><button data-mt="1">Metas e combinados</button><button data-mt="2">Vestibulares</button><button data-mt="3">Desempenho</button></div>
+
+  <div data-mtab="0" class="sec">
+    <div class="sech"><h2>Cronograma da semana</h2><span class="sm mut">7 a 13 de dezembro</span><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gh sm" data-toast="No sistema real, copia a estrutura da semana para a próxima.">Copiar para a próxima semana</button><button class="btn sm" data-open="dlgMTask" data-day="1"><span class="ic">add</span>Nova tarefa</button></div></div>
+        <div class="wgrid mw" id="mwgrid"></div>
+        <div class="legend sm mut" style="display:flex;gap:14px;flex-wrap:wrap"><span><span class="tag ok">feito</span></span><span><span class="tag wn">em parte</span> com o que faltou</span><span><span class="tag bad">não feito</span> com a justificativa</span><span>Clique numa tarefa para editar.</span></div>
+      <div class="mgrid">
+        <div class="panel"><h3>Precisa da sua atenção</h3>
+          <div class="alert"><span class="ic bad">report</span><div class="sm"><b>Imprevisto · quarta 13:00–18:00</b><br>Consulta médica. Conflita com "Literatura: O cortiço".<br><button class="link" data-toast="Tarefa movida para quinta, 06:30. A Ana recebe aviso.">Mover para quinta</button></div></div>
+          <div class="alert"><span class="ic" style="color:var(--warn)">checklist</span><div class="sm"><b>Em parte · Funções oxigenadas</b><br>"Não deu tempo do mapa mental."</div></div>
+          <div class="alert" style="border:0"><span class="ic bad">close</span><div class="sm"><b>Não feita · Função exponencial</b><br>"Travei na teoria, levo pro encontro."<br><button class="link" data-toast="Assunto adicionado à lista de revisão da Ana.">Mandar para a revisão</button></div></div>
+        </div>
+        <div class="panel"><h3>Alterações da aluna</h3><p class="sm">Moveu "Questões de cinemática" de 15:15 para 10:15 (terça).</p></div>
+        <div class="panel"><h3>Semana até agora</h3><p><b style="font-size:26px;font-family:'Afacad Flux'">75%</b> <span class="sm mut">das tarefas feitas</span></p></div>
+      </div>
+  </div>
+
+  <div data-mtab="1" class="sec" hidden>
+    <div class="cols">
+      <div class="sec">
+        <div class="sech"><h2>Metas do dia</h2><div class="seg" style="margin-left:auto"><button class="on">Hoje, 8/12</button><button>Amanhã, 9/12</button></div></div>
+        <p class="sm mut">Aparecem na tela inicial da Ana. O quadradinho mostra o que ela já marcou.</p>
+        <div class="rows mlist" id="mMetas"></div>
+        <div class="addrow"><input id="mMetaIn" placeholder="Ex.: fazer 20 questões de Movimento uniformemente variado"><button class="btn" id="mMetaAdd"><span class="ic">add</span>Adicionar meta</button></div>
+        <div class="sech" style="margin-top:12px"><h2>Recado do dia</h2></div>
+        <div class="fld"><textarea id="mRecado">Hoje o foco é Função exponencial. Se travar, anota a questão e leva pro encontro de quinta.</textarea><span class="h">Aparece no topo da tela inicial da Ana.</span></div>
+        <div><button class="btn gh" data-toast="Recado atualizado na tela da Ana.">Salvar recado</button></div>
+      </div>
+      <div class="aside">
+        <div><h3>Combinados do encontro de 26/11</h3><div class="mlist" id="mComb"></div>
+          <div class="addrow"><input id="mCombIn" placeholder="Novo combinado"><button class="btn gh sm" id="mCombAdd">Adicionar</button></div>
+          <p class="xs mut" style="margin-top:8px">Entram nos compromissos da semana da Ana.</p></div>
+        <div><h3>Anotações do encontro</h3><p class="sm">Ajustamos o horário da tarde e combinamos 1 discursiva de Física por dia.</p><p class="xs mut">Só você vê.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-mtab="2" class="sec" hidden>
+    <p class="sm mut">O edital que você anexar aparece na aba Meus vestibulares da Ana.</p>
+    <div class="rows" id="mVest"></div>
+  </div>
+
+  <div data-mtab="3" class="sec" hidden>
+    <div class="stats">
+      <div class="stat"><b>77%</b><span>simulados <span class="ok b">+8 p.p.</span></span></div>
+      <div class="stat"><b>68%</b><span>objetivas <span class="ok b">+4 p.p.</span></span></div>
+      <div class="stat"><b>71%</b><span>discursivas <span class="bad b">−2 p.p.</span></span></div>
+      <div class="stat"><b>82%</b><span>redação <span class="ok b">+9 p.p.</span></span></div>
+    </div>
+    <div class="sech"><h2>Assuntos que ela mais erra</h2><span class="sm mut">simulados e listas</span></div>
+    <div class="tblw"><table><thead><tr><th>Disciplina</th><th>Assunto</th><th>Total de erros</th><th></th></tr></thead><tbody id="mErr"></tbody></table></div>
+    <div><a class="link" href="#desempenho">Ver o desempenho completo como a Ana vê</a></div>
+  </div>
+</section>
+
+<section class="pg" data-r="m-correcoes" hidden>
+  <div class="ph"><div class="t"><h1>Correções</h1><p>Redações vão para a professora; discursivas e simulados você corrige</p></div></div>
+  <div class="fil" id="corFil"><button class="on" data-cf="">Todos</button><button data-cf="Redação">Redação</button><button data-cf="Discursivas">Discursivas</button><button data-cf="Simulado">Simulados</button></div>
+  <div class="tblw"><table><thead><tr><th>Aluno</th><th>Tipo</th><th>Envio</th><th>Enviado</th><th>Situação</th><th></th></tr></thead><tbody id="corTbl"></tbody></table></div>
+</section>
+
+<section class="pg" data-r="m-corrigir" hidden>
+  <a class="link sm" href="#m-correcoes" style="align-self:flex-start">← Correções</a>
+  <div class="ph"><div class="t"><h1>Redação · Ana Martins</h1><p>Fuvest · Dissertativo-argumentativo · enviada em 07/12</p></div><span class="tag ok">Correção da professora recebida</span></div>
+  <div class="cols">
+    <div class="sec">
+      <div class="grid2">
+        <div class="paper"><span class="lbl"><span class="ic">image</span>Proposta (foto enviada)</span><i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:40%"></i></div>
+        <div class="paper"><span class="lbl"><span class="ic">image</span>Redação da Ana (foto)</span><i></i><i style="width:92%"></i><i></i><i style="width:88%"></i><i></i><i style="width:95%"></i><i style="width:60%"></i><i></i><i style="width:90%"></i><i style="width:74%"></i></div>
+      </div>
+      <div class="note gr"><span class="ic">info</span><span>No sistema real, as fotos abrem em tela cheia, com zoom.</span></div>
+    </div>
+    <div class="aside"><div class="sec" style="gap:18px">
+      <div class="fld"><label>Correção da professora</label><div class="row" style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sf)"><span class="ic" style="color:var(--bad)">picture_as_pdf</span><span class="g sm"><b>correcao-ana-0712.pdf</b><span class="xs mut">recebida hoje, 09:12</span></span></div></div>
+      <div class="fld"><label>Nota</label><div style="display:flex;gap:8px;align-items:center"><input value="78" style="width:90px"><span class="sm mut">%</span></div></div>
+      <div class="fld"><label>Erros que apareceram</label><div class="ctoggle" id="corErr"><button class="on">Repertório pouco aprofundado</button><button>Conclusão sem proposta concreta</button><button class="on">Vírgula antes do verbo</button><button>Tese pouco clara</button><button>+ outro</button></div><span class="h">Somam no quadro "Erros que mais aparecem" da Ana.</span></div>
+      <div class="fld"><label>Comentário para a Ana</label><textarea>Melhorou muito a introdução. Agora o ponto é aprofundar o repertório no 2º parágrafo. Vamos ver isso na quinta.</textarea></div>
+      <button class="btn" data-toast="Correção devolvida. A Ana recebe uma notificação." id="corDev">Devolver para a Ana</button>
+    </div></div>
+  </div>
+</section>
+
+<section class="pg" data-r="m-agenda" hidden>
+  <div class="ph"><div class="t"><h1>Agenda</h1><p>Seus horários livres para os encontros quinzenais</p></div></div>
+  <div class="cols">
+    <div class="sec">
+      <div class="panel sec" style="gap:12px"><b>Adicionar horário livre</b>
+        <div class="grid2 g3"><div class="fld"><label>Dia</label><input type="date" id="agD" value="2026-12-22"></div><div class="fld"><label>Início</label><input type="time" id="agI" value="18:00"></div><div class="fld"><label>Fim</label><input type="time" id="agF" value="19:00"></div></div>
+        <div><button class="btn" id="agAdd"><span class="ic">add</span>Adicionar</button></div></div>
+      <div class="sech"><h2>Próximos horários</h2></div>
+      <div id="agList"></div>
+    </div>
+    <div class="aside">
+      <div><h3>Como os alunos agendam</h3><p class="sm">Cada aluno só vê seus horários livres 15 dias depois do último encontro dele. Quando ele marca, o horário sai da lista dos outros.</p></div>
+      <div><h3>Esta semana</h3><p><b style="font-size:26px;font-family:'Afacad Flux'">3</b> <span class="sm mut">encontros marcados</span></p></div>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlgMTask"><div class="dlg" data-pair>
+  <div><h2 id="mtTitle">Nova tarefa</h2><p class="mut sm" id="mtSub">Cronograma da Ana · semana de 7 a 13/12</p></div>
+  <div class="grid2"><div class="fld"><label>Dia</label><select id="mtDay"><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option></select></div><div class="fld"><label>Início</label><input id="mtTime" type="time" value="14:00"></div></div>
+  <div class="grid2"><div class="fld"><label>Disciplina</label><span id="mtMat"></span></div><div class="fld"><label>Assunto</label><span id="mtAss"></span></div></div>
+  <div class="fld"><label>O que fazer</label><textarea id="mtDesc" placeholder="Ex.: videoaula 12 e as questões 1 a 15 da lista 3"></textarea></div>
+  <div class="ft"><button class="btn rd" id="mtDel" style="margin-right:auto" hidden>Excluir</button><button class="btn gh" data-close>Cancelar</button><button class="btn" id="mtSave">Salvar</button></div>
+</div></dialog>
+
+<dialog id="dlgNews"><div class="dlg">
+  <div><h2>Publicar notícia</h2><p class="mut sm">Vai para o mural de Notícias de todos os alunos.</p></div>
+  <div class="fld"><label>Título</label><input placeholder="Ex.: Semana de revisão antes das férias"></div>
+  <div class="fld"><label>Categoria</label><select><option>Avisos</option><option>Vestibulares</option><option>Dicas</option></select></div>
+  <div class="fld"><label>Texto</label><textarea placeholder="Escreva o aviso"></textarea></div>
+  <label class="sm" style="display:flex;gap:8px;align-items:center"><input type="checkbox"> Fixar no topo do mural</label>
+  <div class="ft"><button class="btn gh" data-close>Cancelar</button><button class="btn" data-close data-toast="Notícia publicada no mural dos alunos.">Publicar</button></div>
+</div></dialog>
+<!-- ===================== /MENTOR ===================== -->
 
 </div>
 </div>
@@ -799,7 +962,7 @@ const NEWS=[[1,'eq','Equipe Planejamento 24h','Hoje','Avisos','Semana de revisã
 $('#newsList').innerHTML=NEWS.map(n=>`<article class="panel" style="display:flex;flex-direction:column;gap:8px;${n[0]?'border-color:#F7C8AE':''}"><div style="display:flex;gap:10px;align-items:center"><span class="av s ${n[1]}">${n[1]==='eq'?'24':'RM'}</span><div style="flex:1"><b class="sm">${n[2]}</b><p class="xs mut">${n[3]} · ${n[4]}</p></div>${n[0]?'<span class="tag or"><span class="ic" style="font-size:14px">push_pin</span>Fixada</span>':''}${n[7]?'<span class="pt" style="width:8px;height:8px;border-radius:50%;background:var(--acc)"></span>':''}</div><h3>${n[5]}</h3><p class="mut">${n[6]}</p></article>`).join('');
 
 // Cronograma
-const CR=[['06:30 – 07:20','Genética: leis de Mendel','Biologia','f','Revisar o resumo do capítulo 4 e fazer as 15 questões da lista 2.'],['07:30 – 08:20','Funções orgânicas','Química','h','Videoaula 12 e mapa mental. Anotar dúvidas para o encontro.','50%','Não deu tempo do mapa mental.'],['08:30 – 09:20','Funções exponenciais: erro de base','Matemática','n','Estudar a teoria do zero: propriedades de potência e equações exponenciais.'],['10:15 – 11:15','Questões de cinemática','Física','r','20 questões de MRUV da lista 3. Registrar em Objetivas.'],['14:00 – 15:00','Redação, modelo Fuvest','Redação','p','Proposta Fuvest 2022. Escrever em 1h10, como na técnica de prova.']];
+const CR=[['06:30 – 07:20','Genética: leis de Mendel','Biologia','f','Revisar o resumo do capítulo 4 e fazer as 15 questões da lista 2.'],['07:30 – 08:20','Funções oxigenadas','Química','h','Videoaula 12 e mapa mental. Anotar dúvidas para o encontro.','50%','Não deu tempo do mapa mental.'],['08:30 – 09:20','Função exponencial: erro de base','Matemática','n','Estudar a teoria do zero: propriedades de potência e equações exponenciais.'],['10:15 – 11:15','Questões de cinemática','Física','r','20 questões de MRUV da lista 3. Registrar em Objetivas.'],['14:00 – 15:00','Redação, modelo Fuvest','Redação','p','Proposta Fuvest 2022. Escrever em 1h10, como na técnica de prova.']];
 const ST={f:'feito',h:'em parte'};
 function renderCR(){$('#crList').innerHTML=CR.map((t,i)=>{const st=t[3];const cls=st==='f'?'on':st==='h'?'pa':st==='n'?'x':'';
  const nm=st==='f'?'text-decoration:line-through;color:var(--mut);font-weight:400':'';
@@ -809,7 +972,7 @@ function renderCR(){$('#crList').innerHTML=CR.map((t,i)=>{const st=t[3];const cl
  const f=CR.filter(t=>t[3]==='f').length,h=CR.filter(t=>t[3]==='h').length,n=CR.filter(t=>t[3]==='n').length;
  $('#crSum').innerHTML=`${f} feita${f!==1?'s':''} · ${h} em parte · ${n} não feita${n!==1?'s':''}`;$('#crBar').style.width=((f+h*.5)/CR.length*100)+'%'}
 CR.forEach(t=>{if(t[0]!=='now')t[7]=t[3]==='f'||t[3]==='h'?'p':t[3]});renderCR();
-const WG=[[['06:30','Citologia','Biologia','f'],['14:00','Estequiometria','Química','f'],['16:00','Simulado ENEM · 1º dia','Geral','f']],[['06:30','Genética','Biologia','f'],['07:30','Funções orgânicas','Química','h'],['08:30','Funções exponenciais','Matemática','n'],['10:15','Cinemática','Física',''],['14:00','Redação Fuvest','Redação','']],[['06:30','Logaritmos','Matemática',''],['14:00','Literatura: O cortiço, cap. 5–8','Literatura',''],['imp','13:00 – 18:00','Consulta médica']],[['06:30','Ecologia','Biologia',''],['14:00','Termoquímica','Química',''],['mt','18:00','Encontro com o Rafael']],[['06:30','Dinâmica','Física',''],['14:00','Discursivas Unicamp','Química',''],['16:00','Revisão: Funções','Matemática','']],[['08:00','Simulado Fuvest','Geral','']],[]];
+const WG=[[['06:30','Citologia','Biologia','f'],['14:00','Estequiometria','Química','f'],['16:00','Simulado ENEM · 1º dia','Geral','f']],[['06:30','Genética','Biologia','f'],['07:30','Funções oxigenadas','Química','h'],['08:30','Função exponencial','Matemática','n'],['10:15','Cinemática','Física',''],['14:00','Redação Fuvest','Redação','']],[['06:30','Logaritmos','Matemática',''],['14:00','Literatura: O cortiço, cap. 5–8','Literatura',''],['imp','13:00 – 18:00','Consulta médica']],[['06:30','Ecologia','Biologia',''],['14:00','Termoquímica','Química',''],['mt','18:00','Encontro com o Rafael']],[['06:30','Dinâmica','Física',''],['14:00','Discursivas Unicamp','Química',''],['16:00','Revisão: Funções','Matemática','']],[['08:00','Simulado Fuvest','Geral','']],[]];
 function dayPct(d){const t=d.filter(x=>x[0]!=='imp'&&x[0]!=='mt');if(!t.length)return null;return Math.round(t.reduce((a,x)=>a+(x[3]==='f'?1:x[3]==='h'?.5:0),0)/t.length*100)}
 const CW=()=>innerWidth<600?Math.max(300,Math.min(560,innerWidth-32)):560;
 function bars(vals,labels){const W=CW(),H=200,l=34,r=10,t=16,b=28,iw=W-l-r,ih=H-t-b,n=vals.length,bw=iw/n*.56;const y=v=>t+ih-(v/100)*ih;let g='';for(let k=0;k<=4;k++){const v=25*k;g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#ECEAE7"/><text x="${l-6}" y="${y(v)+4}" font-size="11" fill="#71717A" text-anchor="end">${v}%</text>`}
@@ -892,7 +1055,7 @@ $('#revMat').innerHTML=selM('Biologia');$('#revAss').innerHTML=selA('Biologia','
 document.addEventListener('click',e=>{if(!e.target.closest('#revAdd'))return;const m=$('#revMat select').value,a=$('#revAss select').value,t=$('#revTxt').value.trim();REV.push([m,a,'Adicionado por você','',t||'',1]);renderRev();$('#revTxt').value='';$('#dlgRev').close();toast('Assunto adicionado no fim da sua lista de revisão.')});
 
 // Materiais
-$('#matTbl').innerHTML=[['picture_as_pdf','Mapa mental · Genética','Biologia','05/12',1],['picture_as_pdf','Lista 3 · Funções exponenciais','Matemática','04/12',1],['play_circle','Aula · Cinemática do zero (vídeo)','Física','02/12',1],['link','Repertório para redação','Redação','28/11',0],['picture_as_pdf','Resumo · Funções orgânicas','Química','25/11',0]].map(r=>`<tr><td><span style="display:flex;gap:8px;align-items:center"><span class="ic mut">${r[0]}</span><b style="font-weight:${r[4]?600:400}">${r[1]}</b>${r[4]?'<i style="width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block"></i>':''}</span></td><td>${chip(r[2])}</td><td class="mono">${r[3]}</td><td><button class="link" data-toast="No sistema real, baixa o arquivo." aria-label="Baixar"><span class="ic">download</span></button></td></tr>`).join('');
+$('#matTbl').innerHTML=[['picture_as_pdf','Mapa mental · Genética','Biologia','05/12',1],['picture_as_pdf','Lista 3 · Função exponencial','Matemática','04/12',1],['play_circle','Aula · Cinemática do zero (vídeo)','Física','02/12',1],['link','Repertório para redação','Redação','28/11',0],['picture_as_pdf','Resumo · Funções oxigenadas','Química','25/11',0]].map(r=>`<tr><td><span style="display:flex;gap:8px;align-items:center"><span class="ic mut">${r[0]}</span><b style="font-weight:${r[4]?600:400}">${r[1]}</b>${r[4]?'<i style="width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block"></i>':''}</span></td><td>${chip(r[2])}</td><td class="mono">${r[3]}</td><td><button class="link" data-toast="No sistema real, baixa o arquivo." aria-label="Baixar"><span class="ic">download</span></button></td></tr>`).join('');
 
 // Vestibulares
 const VES={fuv:['Fuvest · USP Medicina','1ª fase prevista para novembro de 2027','Data a confirmar no edital','1ª fase: 1 dia · 2ª fase: 2 dias','Sim','Sim','Alternativa única, 5 opções','Questões abertas por disciplina','Dissertativo-argumentativo',[['Genética',90,'Biologia'],['Funções',80,'Matemática'],['Estequiometria',70,'Química'],['Cinemática',65,'Física'],['Interpretação de texto',85,'Português']],338],
@@ -932,7 +1095,7 @@ $('#notifPrefs').innerHTML=[['Correção nova',1,1],['Mensagem nova',1,1],['Not�
 $('#notifList').innerHTML=[['edit_note','Sua redação foi corrigida','82% · A ética do cuidado na saúde pública','há 20 min',1,'redacao'],['chat_bubble','Nova mensagem do Rafael','Gravei a resolução também, assiste antes…','há 2 h',1,'mensagens'],['campaign','Nova notícia','Semana de revisão antes das férias','hoje',0,'noticias'],['videocam','Encontro em 2 dias','Quinta, 10/12 às 18:00','ontem',0,'encontros'],['folder_open','Material novo','Mapa mental · Genética','05/12',0,'materiais']].map(n=>`<a class="row" href="#${n[5]}"><span class="icb" style="background:${n[4]?'var(--actbg)':'var(--soft)'};color:${n[4]?'var(--act)':'var(--mut)'}"><span class="ic">${n[0]}</span></span><div class="g"><b style="font-weight:${n[4]?600:500}">${n[1]}</b><span class="sm mut">${n[2]}</span></div><span class="xs mut">${n[3]}</span></a>`).join('');
 
 // Mentor
-$('#menTbl').innerHTML=[['AM','','Ana Martins','Iniciante → Com base',['1 imprevisto','bad'],'1 redação','—','2 de 5 · objetivas ok','Qui 10/12'],['LS','c1','Lucas Silva','Com base',['3 alterações','wn'],'1 simulado, 3 discursivas','2 sem resposta','sem checklist','—'],['JP','c2','Júlia Prado','Iniciante',['1 imprevisto','bad'],'—','1 sem resposta','sem objetivas','Sex 11/12'],['BR','c3','Bruno Reis','Com base',['ok',''],'1 redação','—','4 de 4','—'],['MC','c4','Marina Costa','Iniciante',['ok',''],'—','—','3 de 6','Seg 14/12']].map(a=>`<tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av s ${a[1]}">${a[0]}</span><span><b>${a[2]}</b><br><span class="xs mut">${a[3]}</span></span></span></td><td><span class="tag ${a[4][1]}">${a[4][0]}</span></td><td class="sm">${a[5]}</td><td class="sm ${a[6]!=='—'?'bad b':''}">${a[6]}</td><td class="sm ${/sem/.test(a[7])?'bad':''}">${a[7]}</td><td class="sm">${a[8]}</td></tr>`).join('');
+$('#menTbl').innerHTML=[['AM','','Ana Martins','Iniciante → Com base',['1 imprevisto','bad'],'1 redação','—','2 de 5 · objetivas ok','Qui 10/12'],['LS','c1','Lucas Silva','Com base',['3 alterações','wn'],'1 simulado, 3 discursivas','2 sem resposta','sem checklist','—'],['JP','c2','Júlia Prado','Iniciante',['1 imprevisto','bad'],'—','1 sem resposta','sem objetivas','Sex 11/12'],['BR','c3','Bruno Reis','Com base',['ok',''],'1 redação','—','4 de 4','—'],['MC','c4','Marina Costa','Iniciante',['ok',''],'—','—','3 de 6','Seg 14/12']].map(a=>`<tr class="clk" data-stu="${a[2]}"><td><span style="display:flex;gap:10px;align-items:center"><span class="av s ${a[1]}">${a[0]}</span><span><b>${a[2]}</b><br><span class="xs mut">${a[3]}</span></span></span></td><td><span class="tag ${a[4][1]}">${a[4][0]}</span></td><td class="sm">${a[5]}</td><td class="sm ${a[6]!=='—'?'bad b':''}">${a[6]}</td><td class="sm ${/sem/.test(a[7])?'bad':''}">${a[7]}</td><td class="sm">${a[8]}</td></tr>`).join('');
 
 // Interações
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -960,7 +1123,65 @@ $$('.aside>div').forEach(d=>{const h=d.firstElementChild;if(!h||h.tagName!=='H3'
   if(SHUT[k])d.classList.add('shut');
   const t=()=>{const sh=d.classList.toggle('shut');h.setAttribute('aria-expanded',!sh);SHUT[k]=sh;try{localStorage.setItem('p24shut',JSON.stringify(SHUT))}catch(e){}};
   h.addEventListener('click',t);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
-function route(){let r=location.hash.slice(1)||'principal';if(!document.querySelector(`[data-r="${r}"]`))r='principal';
+
+// ======== MENTOR ========
+const NAVM=[['Início',[['m-alunos','supervisor_account','Meus alunos']]],['Trabalho',[['m-correcoes','edit_note','Correções','5'],['m-agenda','calendar_month','Agenda']]]];
+const navHTML=N=>N.map(([g,it])=>`<div class="grp"><p>${g}</p>${it.map(([r,i,t,b])=>`<a href="#${r}" data-n="${r}"><span class="ic">${i}</span>${t}${b==='pt'?'<span class="pt"></span>':b?`<span class="cnt">${b}</span>`:''}</a>`).join('')}</div>`).join('');
+const NAV_A=$('#nav').innerHTML;let modeM=null;
+function setMode(m){if(m===modeM)return;modeM=m;$('#app').classList.toggle('mentor',m);$('#nav').innerHTML=m?navHTML(NAVM):NAV_A;$('#area').textContent=m?'Área do mentor':'Área do aluno';
+ $('#sfoot').innerHTML=m?'<a href="#principal"><span class="ic">visibility</span>Ver como aluno</a>':'<a href="#m-alunos"><span class="ic">supervisor_account</span>Ver como mentor</a>';
+ $('#meBox').innerHTML=m?'<span class="av rf">RM</span><div><b>Rafael Mendes</b><span>Mentor</span></div>':'<span class="av">AM</span><div><b>Ana Martins</b><span>Medicina</span></div>';$('#meBox').href=m?'#m-alunos':'#ajustes'}
+document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-stu]');if(tr){if(tr.dataset.stu==='Ana Martins')location.hash='m-aluno';else toast('No protótipo, só a ficha da Ana está montada.')}});
+// ficha: abas
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;$$('[data-mtab]').forEach(t=>t.hidden=t.dataset.mtab!==b.dataset.mt)});
+// semana do mentor
+const DN=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const MW=[[['06:30','Biologia','Citologia','f'],['14:00','Química','Estequiometria','f'],['16:00','Geral','Simulado ENEM · 1º dia','f']],
+[['06:30','Biologia','1ª Lei de Mendel','f'],['07:30','Química','Funções oxigenadas','h','Não deu tempo do mapa mental.'],['08:30','Matemática','Função exponencial','n','Travei na teoria, levo pro encontro.'],['10:15','Física','Movimento uniformemente variado','r'],['14:00','Redação','Redação Fuvest','']],
+[['06:30','Matemática','Logaritmos e função logarítmica',''],['imp','13:00 – 18:00','Consulta médica'],['14:00','Literatura','O cortiço, cap. 5–8','']],
+[['06:30','Biologia','Cadeias e teias alimentares',''],['14:00','Química','Termoquímica (entalpia e Lei de Hess)',''],['mt','18:00','Encontro com você']],
+[['06:30','Física','Leis de Newton',''],['14:00','Química','Discursivas Unicamp',''],['16:00','Matemática','Revisão: Função exponencial','']],
+[['08:00','Geral','Simulado Fuvest','']],[]];
+const MST={f:'feito',h:'em parte',n:'não feito',r:'agora'};
+function renderMW(){$('#mwgrid').innerHTML=MW.map((d,i)=>`<div class="c"><div class="hd ${i===1?'on':''}"><span>${WK[i][0]}</span><span>${WK[i][1]}/12</span></div><div class="its">${d.map((x,j)=>x[0]==='imp'?`<div class="wi imp"><div><b>Imprevisto</b>${x[1]}<br>${x[2]}</div></div>`:x[0]==='mt'?`<div class="wi mt"><div><b>${x[1]}</b>${x[2]}</div></div>`:`<div class="wi ${x[3]}" style="border-color:${SC[x[1]]}" data-mw="${i}-${j}" tabindex="0"><div><b>${x[0]}</b>${x[2]}${MST[x[3]]?`<span class="stt">${MST[x[3]]}</span>`:''}${x[4]?`<span class="why">"${x[4]}"</span>`:''}</div></div>`).join('')}<button class="addt" data-open="dlgMTask" data-day="${i}"><span class="ic">add</span>tarefa</button></div></div>`).join('')}
+let mtEdit=null;
+function openMT(day,edit){mtEdit=edit;const x=edit?MW[edit[0]][edit[1]]:null;$('#mtTitle').textContent=x?'Editar tarefa':'Nova tarefa';$('#mtDel').hidden=!x;$('#mtDay').selectedIndex=x?edit[0]:day;$('#mtTime').value=x?x[0]:'14:00';
+ const m=x&&ASS[x[1]]?x[1]:'Biologia';$('#mtMat').innerHTML=selM(m);$('#mtAss').innerHTML=selA(m,x?x[2]:undefined);$$('#mtMat select,#mtAss select').forEach(s=>{s.style.maxWidth='none';s.style.padding='9px 10px';s.style.borderRadius='8px'});$('#mtDesc').value=x&&x[3]===''?'Videoaula e lista de questões do assunto.':'';}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open="dlgMTask"]');if(a)openMT(+a.dataset.day||0,null);
+ const w=e.target.closest('[data-mw]');if(w){openMT(0,w.dataset.mw.split('-').map(Number));$('#dlgMTask').showModal()}
+ if(e.target.closest('#mtSave')){const d=$('#mtDay').selectedIndex,t=$('#mtTime').value.split(/\s*[–-]\s*/)[0],m=$('#mtMat select').value,as=$('#mtAss select').value;
+  if(mtEdit){const x=MW[mtEdit[0]][mtEdit[1]];MW[mtEdit[0]].splice(mtEdit[1],1);MW[d].push([t,m,as,x[3],x[4]])}else MW[d].push([t,m,as,'']);
+  MW[d].sort((a,b)=>(a[0]==='imp'||a[0]==='mt'?a[1]:a[0]).localeCompare(b[0]==='imp'||b[0]==='mt'?b[1]:b[0]));renderMW();$('#dlgMTask').close();toast(mtEdit?'Tarefa atualizada. A Ana recebe aviso da mudança.':'Tarefa adicionada no cronograma da Ana.')}
+ if(e.target.closest('#mtDel')){MW[mtEdit[0]].splice(mtEdit[1],1);renderMW();$('#dlgMTask').close();toast('Tarefa excluída do cronograma da Ana.')}});
+renderMW();
+// metas e combinados
+const MM=[[1,'Acertar pelo menos 7 de 10 pontos nas discursivas de Química'],[0,'Fazer 40 objetivas de Matemática e acertar 30'],[0,'Ler 20 páginas de O cortiço'],[0,'Reescrever a conclusão da última redação']];
+const MC=[[1,'Refazer 10 questões de Genética'],[0,'Redação nova até sábado'],[0,'Revisar Cinemática']];
+const mItem=(x,k,i)=>`<div class="row" style="padding:10px 0"><span class="cb ${x[0]?'on':''}" title="${x[0]?'A Ana marcou como feita':'Ainda não marcada'}"></span><span class="g sm">${x[1]}</span><button class="x" data-rm="${k}-${i}" aria-label="Remover"><span class="ic">close</span></button></div>`;
+function renderMM(){$('#mMetas').innerHTML=MM.map((x,i)=>mItem(x,'m',i)).join('');$('#mComb').innerHTML='<div class="rows">'+MC.map((x,i)=>mItem(x,'c',i)).join('')+'</div>'}renderMM();
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){const [k,i]=r.dataset.rm.split('-');(k==='m'?MM:MC).splice(+i,1);renderMM();return}
+ if(e.target.closest('#mMetaAdd')){const v=$('#mMetaIn').value.trim();if(!v)return;MM.push([0,v]);$('#mMetaIn').value='';renderMM();toast('Meta adicionada. Aparece na tela inicial da Ana.')}
+ if(e.target.closest('#mCombAdd')){const v=$('#mCombIn').value.trim();if(!v)return;MC.push([0,v]);$('#mCombIn').value='';renderMM()}});
+// vestibulares
+const MV=[['Fuvest','USP Medicina','Edital Fuvest 2028','anexado em 05/12'],['Unicamp','Medicina',null,'O edital ainda não saiu'],['UEL','Medicina',null,'O edital ainda não saiu']];
+function renderMV(){$('#mVest').innerHTML=MV.map((v,i)=>`<div class="row" style="flex-wrap:wrap"><div class="g"><b>${v[0]} · ${v[1]}</b><span class="xs mut">${v[2]?v[2]+' · '+v[3]:v[3]}</span></div>${v[2]?`<span class="ic" style="color:var(--bad)">picture_as_pdf</span><button class="link" data-toast="No sistema real, abre o PDF.">Abrir</button><button class="btn gh sm" data-mv="${i}">Trocar arquivo</button>`:`<button class="btn sm" data-mv="${i}"><span class="ic">upload_file</span>Anexar edital (PDF)</button>`}</div>`).join('')}renderMV();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const v=MV[+b.dataset.mv];v[2]=`Edital ${v[0]} 2028`;v[3]='anexado agora';renderMV();toast(`Edital da ${v[0]} anexado. A Ana já vê na aba Meus vestibulares.`)});
+// desempenho resumido
+$('#mErr').innerHTML=DE.slice().sort((a,b)=>b[2]+b[3]-a[2]-a[3]).slice(0,6).map(r=>`<tr><td>${subj(r[0])}</td><td>${r[1]}</td><td class="cnt2 bad">${r[2]+r[3]}</td><td><button class="link" data-toast="Assunto adicionado à lista de revisão da Ana.">Mandar para a revisão</button></td></tr>`).join('');
+// correções
+const COR=[['AM','','Ana Martins','Redação','Fuvest · Dissertativo-argumentativo','07/12',['Correção recebida · devolver','ok'],'m-corrigir'],['LS','c1','Lucas Silva','Discursivas','Unicamp · Química · 3 questões','08/12',['Para você corrigir','or']],['LS','c1','Lucas Silva','Simulado','Fuvest 2023 · 1ª fase · 64 de 90','07/12',['Para você analisar','or']],['BR','c3','Bruno Reis','Redação','UEL · Carta argumentativa','06/12',['Com a professora','']],['AM','','Ana Martins','Discursivas','Fuvest · Biologia · 2 questões','05/12',['Devolvida','ok'],null,1]];
+function renderCor(f){$('#corTbl').innerHTML=COR.filter(c=>!f||c[3]===f).map(c=>`<tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av s ${c[1]}">${c[0]}</span><b>${c[2]}</b></span></td><td>${subj(c[3]==='Simulado'?'Geral':c[3]==='Redação'?'Redação':'Química').replace(/>[^<]*<\/span>$/,'>'+c[3]+'</span>')}</td><td class="sm">${c[4]}</td><td class="mono">${c[5]}</td><td><span class="tag ${c[6][1]}">${c[6][0]}</span></td><td>${c[8]?'<span class="xs mut">—</span>':c[7]?`<a class="btn sm" href="#${c[7]}">Devolver</a>`:c[6][0]==='Com a professora'?'<span class="xs mut">aguardando</span>':'<button class="btn gh sm" data-toast="No protótipo, só a correção da redação da Ana está montada.">Corrigir</button>'}</td></tr>`).join('')}
+renderCor('');document.addEventListener('click',e=>{if(e.target.closest('#corDev')){COR[0][6]=['Devolvida','ok'];COR[0][8]=1;renderCor('');$$('#corFil button').forEach((b,i)=>b.classList.toggle('on',!i));location.hash='m-correcoes'}});document.addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(b)renderCor(b.dataset.cf)});
+document.addEventListener('click',e=>{const b=e.target.closest('#corErr button');if(b&&b.textContent[0]!=='+')b.classList.toggle('on')});
+// agenda
+const AG=[['2026-12-10','18:00','19:00','Ana Martins'],['2026-12-11','17:00','18:00','Júlia Prado'],['2026-12-14','19:00','20:00','Marina Costa'],['2026-12-15','18:00','19:00',''],['2026-12-17','18:00','19:00',''],['2026-12-18','14:00','15:00','']];
+const DW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const fmtD=d=>{const x=new Date(d+'T12:00');return `${DW[x.getDay()]}, ${String(x.getDate()).padStart(2,'0')}/${String(x.getMonth()+1).padStart(2,'0')}`};
+function renderAG(){AG.sort((a,b)=>(a[0]+a[1]).localeCompare(b[0]+b[1]));$('#agList').innerHTML=AG.map((a,i)=>`<div class="slot"><span class="b">${fmtD(a[0])}</span><span class="sm"><span class="mono">${a[1]} – ${a[2]}</span>${a[3]?`<span class="tag or">Marcado com ${a[3].split(' ')[0]}</span>`:'<span class="tag ok">Livre</span>'}</span>${a[3]?'<button class="link" data-toast="No sistema real, abre o Google Meet.">Abrir Meet</button>':`<button class="link" style="color:var(--bad)" data-ag="${i}">Remover</button>`}</div>`).join('')}renderAG();
+document.addEventListener('click',e=>{const r=e.target.closest('[data-ag]');if(r){AG.splice(+r.dataset.ag,1);renderAG();return}
+ if(e.target.closest('#agAdd')){const d=$('#agD').value,i=$('#agI').value,f=$('#agF').value;if(!d||!i||!f)return;AG.push([d,i,f,'']);renderAG();toast('Horário livre adicionado. Os alunos liberados já podem marcar.')}});
+
+function route(){let r=location.hash.slice(1)||'principal';if(r==='mentor')r='m-alunos';if(!document.querySelector(`[data-r="${r}"]`))r='principal';setMode(r.startsWith('m-'));
   $$('[data-r]').forEach(s=>s.hidden=s.dataset.r!==r);
   $$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===r));
   $('#tdate').style.visibility=r==='principal'?'hidden':'visible';
