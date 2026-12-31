@@ -186,6 +186,25 @@ td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:m
 .lgd{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
 .lgd span{display:inline-flex;align-items:center;gap:6px}.lgd i{width:10px;height:3px;border-radius:2px;display:inline-block}.lgd b{color:var(--ink)}
 /* novos */
+.sfoot .lb{font-size:11px;font-weight:600;color:var(--mut2);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 4px}
+.sfoot{display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;padding:10px 12px!important}.sfoot .lb{grid-column:1/-1}.sfoot a{padding:6px 8px!important;font-size:12.5px;gap:6px!important}.sfoot a .ic{font-size:16px}.sfoot a.on{background:var(--soft);color:var(--ink);font-weight:600}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.steps span{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);padding:6px 12px 6px 6px;border-radius:99px;background:var(--soft)}
+.steps span b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:12px}
+.steps span.on{background:var(--actbg);color:var(--act);font-weight:600}.steps span.on b{background:var(--acc);color:#fff}
+.steps span.ok b{background:var(--ok);color:#fff}
+.onb{max-width:760px;display:flex;flex-direction:column;gap:18px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}.chk button{border:1px solid var(--line);background:var(--sf);border-radius:99px;padding:6px 14px;font-size:13px}.chk button.on{border-color:var(--acc);background:var(--actbg);color:var(--act);font-weight:600}
+.lvl{display:flex;gap:16px;align-items:center;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--sf)}
+.lvl b.big{font-size:34px;font-family:'Afacad Flux',sans-serif;line-height:1}
+.todo .row{padding:12px 0}.todo .row .g b{font-weight:600}
+.empt{border:1px dashed #D4D4D8;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px;background:#FCFBFA}
+.empt .ic{font-size:22px;color:var(--mut2)}
+.eg3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.eg3{grid-template-columns:1fr}}
+.addrev{white-space:nowrap}
+.app.admin .logo{background:#3F3A36;color:#fff}
+.app.onbm .nav{opacity:.45;pointer-events:none}
 .mhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .mhead .g{flex:1 1 260px;display:flex;flex-direction:column;gap:4px}
 .mw .wi{cursor:pointer;position:relative}
@@ -344,7 +363,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
 <aside class="side" aria-label="Menu">
   <div class="brand"><div class="logo"><span class="ic">schedule</span></div><div><b>Planejamento 24h</b><span id="area">Área do aluno</span></div></div>
   <nav class="nav" id="nav"></nav>
-  <div class="sfoot" id="sfoot"><a href="#m-alunos"><span class="ic">supervisor_account</span>Ver como mentor</a></div>
+  <div class="sfoot" id="sfoot"><p class="lb">Ver o protótipo como</p><a href="#principal" data-pv="aluno"><span class="ic">school</span>Aluno</a><a href="#o-inicio" data-pv="onb"><span class="ic">add</span>Aluno novo</a><a href="#m-alunos" data-pv="m"><span class="ic">supervisor_account</span>Mentor</a><a href="#a-alunos" data-pv="a"><span class="ic">settings</span>Admin</a></div>
 </aside>
 <div class="main">
 <header class="top">
@@ -577,7 +596,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
         <div><button class="btn" data-toast="Simulado enviado ao Rafael.">Enviar simulado</button></div>
       </div>
 <div class="sec"><div class="sech"><h2>Sua evolução</h2><span class="sm mut">% de acertos em cada simulado</span><div class="seg" style="margin-left:auto" data-evo="sim"><button class="on" data-m="g">Geral</button><button data-m="s">Por disciplina</button></div></div><div class="chart" id="evo-sim"></div><div class="lgd" id="lgd-sim"></div></div>
-      <div class="sec"><div class="sech"><h2>Assuntos errados</h2><span class="sm mut">somando todos os simulados enviados</span></div><div id="seSortW"></div><div class="tblw"><table><thead><tr><th>Disciplina</th><th>Assunto</th><th>Questões erradas</th><th>Em quantos simulados</th></tr></thead><tbody id="simErr"></tbody></table></div></div>
+      <div class="sec"><div class="sech"><h2>Assuntos errados</h2><span class="sm mut">somando todos os simulados enviados</span></div><div id="seSortW"></div><div class="tblw"><table><thead><tr><th>Disciplina</th><th>Assunto</th><th>Questões erradas</th><th>Em quantos simulados</th><th></th></tr></thead><tbody id="simErr"></tbody></table></div></div>
       <div class="sec"><h2>Histórico de simulados</h2><div class="tblw"><table><thead><tr><th>Simulado</th><th>Data</th><th>Acertos</th><th>Situação</th></tr></thead><tbody id="simHist"></tbody></table></div></div>
     </div>
     <div class="aside"><div><h3>Último simulado</h3><p><b style="font-size:22px;font-family:'Afacad Flux'">77%</b> <span class="ok b sm">+8 p.p.</span></p><p class="sm mut">Fuvest 2023 · 1ª fase</p></div><div><p class="sm mut">Assuntos errados por conteúdo entram sozinhos na <a class="link" href="#revisao">Lista de revisão</a>.</p></div></div>
@@ -662,7 +681,7 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
   </div>
   <div class="sec" style="margin-top:8px"><div class="sech"><h2>Assuntos que você mais erra</h2><span class="sm mut">juntando simulados e listas de exercícios</span></div>
     <div style="display:flex;align-items:center;gap:10px"><span class="sm mut">Ordenar por</span><span id="deSortW"></span></div>
-    <div class="tblw"><table><thead><tr><th>Disciplina</th><th>Assunto</th><th>Em simulados</th><th>Em listas</th><th>Total de erros</th></tr></thead><tbody id="desErr"></tbody></table></div></div>
+    <div class="tblw"><table><thead><tr><th>Disciplina</th><th>Assunto</th><th>Em simulados</th><th>Em listas</th><th>Total de erros</th><th></th></tr></thead><tbody id="desErr"></tbody></table></div></div>
 </section>
 
 <!-- MENSAGENS -->
@@ -769,6 +788,130 @@ dialog::backdrop{background:rgba(24,24,27,.4)}
 </section>
 
 <!-- MENTOR -->
+<!-- ===================== PRIMEIRO ACESSO ===================== -->
+<section class="pg" data-r="o-inicio" hidden>
+  <div class="onb">
+    <div class="ph"><div class="t"><h1>Bem-vindo, Lucas</h1><p>O Rafael Mendes te convidou para a mentoria. São 4 passos e leva uns 15 minutos.</p></div></div>
+    <div class="steps" id="stp"><span class="on"><b>1</b>Sua conta</span><span><b>2</b>Sobre você</span><span><b>3</b>Primeiro simulado</span><span><b>4</b>Primeiro encontro</span></div>
+
+    <div class="panel sec" data-step="1">
+      <div class="grid2"><div class="fld"><label>Nome</label><input value="Lucas Andrade"></div><div class="fld"><label>E-mail</label><input value="lucas@exemplo.com" disabled></div></div>
+      <div class="grid2"><div class="fld"><label>Crie uma senha</label><input type="password" value="12345678"></div><div class="fld"><label>Celular (para avisos)</label><input value="(43) 9 0000-0000"></div></div>
+      <div class="drop"><span class="ic">add_a_photo</span><span class="sm">Foto de perfil (opcional)</span></div>
+    </div>
+
+    <div class="panel sec" data-step="2" hidden>
+      <p class="sm mut">É o atendimento inicial. O Rafael usa isso para montar seu cronograma.</p>
+      <div class="grid2"><div class="fld"><label>Curso que você quer</label><input value="Medicina"></div><div class="fld"><label>Ano</label><select><option>3º ano do ensino médio</option><option>Já terminei o ensino médio</option><option>2º ano do ensino médio</option></select></div></div>
+      <div class="fld"><label>Vestibulares que você vai prestar</label><div class="chk"><button class="on">UEL</button><button>Fuvest</button><button>Unicamp</button><button>Unesp</button><button class="on">ENEM</button><button>UEM</button><button>Outro</button></div></div>
+      <div class="grid2"><div class="fld"><label>Como você se organiza</label><div class="seg" style="align-self:flex-start"><button class="on">Regrado</button><button>Flexível</button></div><span class="h">Regrado: horário fixo. Flexível: blocos que você encaixa no dia.</span></div><div class="fld"><label>Horário de maior foco</label><select><option>Manhã (06:00 às 10:00)</option><option>Tarde</option><option>Noite</option></select></div></div>
+      <div class="fld"><label>Horários livres para estudar</label>
+        <div class="grid2 g3"><div class="fld"><label class="xs mut">Seg a sex</label><input value="13:30 – 18:00"></div><div class="fld"><label class="xs mut">Sábado</label><input value="08:00 – 12:00"></div><div class="fld"><label class="xs mut">Domingo</label><input value="livre"></div></div></div>
+      <div class="fld"><label>Atividade física ou outros compromissos</label><input value="Futebol ter e qui, 19:00"></div>
+    </div>
+
+    <div class="panel sec" data-step="3" hidden>
+      <p class="sm">Faça o simulado que o Rafael indicou, de uma vez e cronometrado, e envie aqui. <b>O resultado define o seu nível</b> e o tipo de cronograma que você recebe.</p>
+      <div class="grid2 drops3" style="grid-template-columns:1fr 1fr"><div class="drop"><span class="ic">description</span><span class="sm"><b style="color:var(--ink)">Seu gabarito</b><br>foto ou PDF</span></div><div class="drop"><span class="ic">fact_check</span><span class="sm"><b style="color:var(--ink)">Gabarito oficial</b><br>foto ou PDF</span></div></div>
+      <div class="grid2"><div class="fld"><label>Total de questões</label><input id="o3t" value="90"></div><div class="fld"><label>Questões que você acertou</label><input id="o3a" value="49"></div></div>
+      <div class="lvl"><b class="big" id="o3p">54%</b><div><div style="display:flex;gap:8px;align-items:center"><span class="sm">Seu nível:</span><span class="tag or" id="o3n">Iniciante</span></div><span class="xs mut">A partir de 60% de acertos, o nível é "Com base". O limite é definido pela equipe.</span></div></div>
+      <div class="note gr"><span class="ic">info</span><span>Iniciante recebe mais teoria e revisão de base. Com base vai mais direto para questões e simulados.</span></div>
+    </div>
+
+    <div class="panel sec" data-step="4" hidden>
+      <p class="sm">Escolha um horário para conhecer o Rafael. Os próximos encontros são a cada 15 dias.</p>
+      <div class="chk" id="o4s"><button>Qua, 09/12 · 18:00</button><button class="on">Qui, 10/12 · 19:00</button><button>Sex, 11/12 · 14:00</button></div>
+      <div class="note ok"><span class="ic">task_alt</span><span>Pronto. O Rafael monta o seu primeiro cronograma em até 2 dias úteis e você recebe um aviso.</span></div>
+    </div>
+
+    <div style="display:flex;gap:10px"><button class="btn gh" id="oBack" hidden>Voltar</button><button class="btn" id="oNext">Continuar</button></div>
+  </div>
+</section>
+
+<!-- ===================== ALUNO NOVO (DIA 1) ===================== -->
+<section class="pg" data-r="novo" hidden>
+  <div class="hero"><div class="in"><p class="sm" style="opacity:.85">Quarta, 9 de dezembro</p><h1 style="color:#fff">Oi, Lucas</h1><p style="margin-top:6px;max-width:520px">Seu cronograma está sendo montado pelo Rafael. Enquanto isso, dá para ir adiantando algumas coisas.</p></div></div>
+  <div class="cols">
+    <div class="sec">
+      <div class="sech"><h2>Seus primeiros passos</h2><span class="sm mut">3 de 5</span></div>
+      <div class="rows todo">
+        <div class="row"><span class="cb on"></span><div class="g"><b>Conta criada</b></div></div>
+        <div class="row"><span class="cb on"></span><div class="g"><b>Atendimento inicial respondido</b><span class="xs mut">dá para mudar depois em Ajustes</span></div></div>
+        <div class="row"><span class="cb on"></span><div class="g"><b>Primeiro simulado enviado</b><span class="xs mut">54% de acertos · nível Iniciante</span></div></div>
+        <div class="row"><span class="cb"></span><div class="g"><b>Rafael monta seu cronograma</b><span class="xs mut">até sexta, 11/12</span></div><span class="tag wn">aguardando</span></div>
+        <div class="row"><span class="cb"></span><div class="g"><b>Primeiro encontro</b><span class="xs mut">quinta, 10/12 · 19:00 · Google Meet</span></div><span class="tag or">marcado</span></div>
+      </div>
+      <div class="sech" style="margin-top:8px"><h2>Como as abas ficam até ter dados</h2></div>
+      <div class="eg3">
+        <div class="empt"><span class="ic">calendar_month</span><b>Cronograma</b><span class="sm mut">Aparece aqui assim que o Rafael terminar de montar. Você recebe um aviso.</span></div>
+        <div class="empt"><span class="ic">bar_chart</span><b>Desempenho</b><span class="sm mut">Os gráficos começam depois do primeiro registro de objetivas ou do primeiro envio corrigido.</span></div>
+        <div class="empt"><span class="ic">replay</span><b>Lista de revisão</b><span class="sm mut">Vazia por enquanto. Assuntos com mais de 40% de erro entram sozinhos. Você também pode adicionar.</span></div>
+      </div>
+    </div>
+    <div class="aside">
+      <div><h3>Enquanto isso</h3><div class="rows"><a class="row" href="#literatura"><span class="ic">menu_book</span><span class="g sm">Veja as obras da UEL</span><span class="ic mut">chevron_right</span></a><a class="row" href="#vestibulares"><span class="ic">school</span><span class="g sm">Conheça a sua prova</span><span class="ic mut">chevron_right</span></a><a class="row" href="#noticias"><span class="ic">campaign</span><span class="g sm">Leia o mural de notícias</span><span class="ic mut">chevron_right</span></a></div></div>
+      <div><h3>Seu mentor</h3><div class="cmp"><span class="av rf">RM</span><span class="sm"><b>Rafael Mendes</b><br><span class="mut">responde em até 24h</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ADMIN ===================== -->
+<section class="pg" data-r="a-alunos" hidden>
+  <div class="ph"><div class="t"><h1>Alunos e mentores</h1><p>Cada aluno tem um mentor. Você pode transferir quando precisar.</p></div><button class="btn" data-open="dlgInv"><span class="ic">add</span>Convidar aluno</button></div>
+  <div class="stats">
+    <div class="stat"><b>4</b><span>mentores</span></div><div class="stat"><b>21</b><span>alunos ativos</span></div><div class="stat"><b>2</b><span>convites pendentes</span></div><div class="stat"><b class="bad">1</b><span>aluno sem mentor</span></div>
+  </div>
+  <div class="cols">
+    <div class="sec">
+      <div class="fil" id="admFil"></div>
+      <div class="tblw"><table><thead><tr><th>Aluno</th><th>Mentor</th><th>Nível</th><th>Desde</th><th></th></tr></thead><tbody id="admTbl"></tbody></table></div>
+      <p class="sm mut">Mostrando 8 de 21 alunos.</p>
+    </div>
+    <div class="aside">
+      <div><h3>Mentores</h3><div id="admMen"></div><button class="link" data-toast="No sistema real, abre o cadastro de mentor.">+ Adicionar mentor</button></div>
+      <div><h3>Convites pendentes</h3><p class="sm">Lucas Andrade · enviado 08/12 <button class="link" data-toast="Convite reenviado.">Reenviar</button></p><p class="sm">Sofia Ramos · enviado 05/12 <button class="link" data-toast="Convite reenviado.">Reenviar</button></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-r="a-config" hidden>
+  <div class="ph"><div class="t"><h1>Configurações</h1><p>Regras que valem para todos os alunos</p></div></div>
+  <div class="cols">
+    <div class="sec">
+      <div class="panel sec"><h3>Limites por semana</h3>
+        <div class="grid2"><div class="fld"><label>Redações por semana</label><input value="1"></div><div class="fld"><label>Questões discursivas por semana</label><input value="9"></div></div>
+        <span class="xs mut">Simulados e objetivas não têm limite.</span></div>
+      <div class="panel sec"><h3>Regras automáticas</h3>
+        <div class="grid2"><div class="fld"><label>Erro nas objetivas para entrar na revisão</label><div style="display:flex;gap:8px;align-items:center"><span class="sm mut">acima de</span><input value="40" style="width:80px"><span class="sm mut">%</span></div></div>
+        <div class="fld"><label>Nível pelo 1º simulado</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="sm mut">"Com base" a partir de</span><input value="60" style="width:80px"><span class="sm mut">%</span></div></div></div>
+        <div class="fld" style="max-width:340px"><label>Intervalo entre encontros</label><div style="display:flex;gap:8px;align-items:center"><input value="15" style="width:80px"><span class="sm mut">dias</span></div></div>
+      </div>
+      <div class="panel sec"><h3>Listas de assuntos por vestibular</h3><p class="sm mut" style="margin-top:-6px">Usadas nos seletores de assunto das objetivas, simulados, revisão e cronograma.</p>
+        <div class="rows">
+          <div class="row"><div class="g"><b>UEL</b><span class="xs mut">413 assuntos · 13 matérias · importada de planilha em 30/12</span></div><button class="btn gh sm" data-toast="No sistema real, baixa a planilha atual.">Baixar</button><button class="btn gh sm" data-toast="No sistema real, troca a lista pela nova planilha.">Substituir</button></div>
+          <div class="row"><div class="g"><b>Fuvest</b><span class="xs mut">sem lista própria · usando a da UEL</span></div><button class="btn sm" data-toast="No sistema real, importa a planilha (.xlsx) com as colunas Matéria e Assunto."><span class="ic">upload_file</span>Importar planilha</button></div>
+          <div class="row"><div class="g"><b>Unicamp</b><span class="xs mut">sem lista própria · usando a da UEL</span></div><button class="btn sm" data-toast="No sistema real, importa a planilha (.xlsx) com as colunas Matéria e Assunto."><span class="ic">upload_file</span>Importar planilha</button></div>
+        </div></div>
+      <div><button class="btn" data-toast="Configurações salvas. Valem a partir de agora.">Salvar configurações</button></div>
+    </div>
+    <div class="aside"><div><h3>Sobre estas regras</h3><p class="sm">Mudar um número aqui muda o sistema inteiro: limites que o aluno vê, o que entra sozinho na lista de revisão e o nível de quem faz o primeiro simulado daqui para frente.</p></div></div>
+  </div>
+</section>
+
+<dialog id="dlgTr"><div class="dlg">
+  <div><h2>Transferir aluno</h2><p class="mut sm" id="trSub"></p></div>
+  <div class="fld"><label>Novo mentor</label><select id="trSel"></select></div>
+  <div class="fld"><label>Motivo (opcional)</label><input placeholder="Ex.: troca de horário"></div>
+  <div class="note gr"><span class="ic">info</span><span>O histórico vai junto: cronogramas, correções, mensagens e encontros. O aluno e os dois mentores recebem aviso.</span></div>
+  <div class="ft"><button class="btn gh" data-close>Cancelar</button><button class="btn" id="trOk">Transferir</button></div>
+</div></dialog>
+<dialog id="dlgInv"><div class="dlg">
+  <div><h2>Convidar aluno</h2><p class="mut sm">Ele recebe um e-mail com o link do primeiro acesso.</p></div>
+  <div class="grid2"><div class="fld"><label>Nome</label><input placeholder="Nome do aluno"></div><div class="fld"><label>E-mail</label><input placeholder="email@exemplo.com"></div></div>
+  <div class="fld"><label>Mentor</label><select><option>Rafael Mendes</option><option>Camila Duarte</option><option>Pedro Nakamura</option><option>Beatriz Lopes</option></select></div>
+  <div class="ft"><button class="btn gh" data-close>Cancelar</button><button class="btn" data-close data-toast="Convite enviado.">Enviar convite</button></div>
+</div></dialog>
+
 <!-- ===================== MENTOR ===================== -->
 <section class="pg" data-r="m-alunos" hidden>
   <div class="ph"><div class="t"><h1>Meus alunos</h1><p>Rafael Mendes · 5 alunos</p></div><button class="btn gh" data-open="dlgNews"><span class="ic">campaign</span>Publicar notícia</button></div>
@@ -1072,10 +1215,13 @@ ves('fuv');
 // Desempenho
 const DES=[['Acertos sobre o total · simulados',[61,64,69,69,77],['21/11','23/11','29/11','01/12','07/12'],[['Biologia',93],['Português',83],['Química',75],['Matemática',70],['Física',58]]],['Acertos sobre o total · objetivas',[60,63,61,66,68],['sem 1','sem 2','sem 3','sem 4','sem 5'],[['Biologia',82],['Química',71],['Matemática',60],['Física',55]]],['Nota sobre o total · discursivas',[66,73,70,72,71],['out','nov','nov','dez','dez'],[['Biologia',84],['Química',75],['Física',58]]],['Nota sobre o total · redação',[64,70,68,76,82],['out','out','nov','nov','dez'],[['Dissertativo',84,'#9F1239'],['Artigo de opinião',76,'#BE185D'],['Carta',70,'#F43F5E']]]];
 const SE=[['Física','Movimento uniformemente variado',6,3],['Matemática','Função exponencial',5,2],['Biologia','2ª Lei de Mendel',4,3],['Química','Estequiometria',4,2],['Língua Portuguesa','Interpretação de texto',3,3],['Física','Leis de Newton',3,2],['Química','Equilíbrio químico',2,2],['Geografia','Clima e fenômenos atmosféricos',2,1],['Biologia','Sistema endócrino',1,1],['Matemática','Probabilidade',1,1]];
-SORT.se={rows:SE,mode:'desc',err:r=>r[2],draw(){$('#simErr').innerHTML=sorted('se').map(r=>`<tr><td>${subj(r[0])}</td><td>${r[1]}</td><td class="cnt2 bad">${r[2]}</td><td class="mut">${r[3]} de 3</td></tr>`).join('')}};
+const inRev=a=>REV.some(r=>r[1]===a);
+const revBtn=(m,a)=>inRev(a)?'<span class="xs ok b addrev">✓ na revisão</span>':`<button class="link addrev" data-addrev="${m}|${a}">Adicionar à revisão</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-addrev]');if(!b)return;const [m,a]=b.dataset.addrev.split('|');if(!inRev(a))REV.push([m,a,'Adicionado por você','','',1]);renderRev();SORT.se.draw();SORT.de.draw();toast('Adicionado no fim da sua lista de revisão.')});
+SORT.se={rows:SE,mode:'desc',err:r=>r[2],draw(){$('#simErr').innerHTML=sorted('se').map(r=>`<tr><td>${subj(r[0])}</td><td>${r[1]}</td><td class="cnt2 bad">${r[2]}</td><td class="mut">${r[3]} de 3</td><td>${revBtn(r[0],r[1])}</td></tr>`).join('')}};
 $('#seSortW').innerHTML='<div style="display:flex;align-items:center;gap:10px"><span class="sm mut">Ordenar por</span>'+sortBtns('se')+'</div>';SORT.se.draw();
 const DE=[['Física','Movimento uniformemente variado',6,14],['Matemática','Função exponencial',5,17],['Química','Estequiometria',4,9],['Biologia','2ª Lei de Mendel',4,4],['Matemática','Logaritmos e função logarítmica',0,6],['Física','Leis de Newton',3,5],['Língua Portuguesa','Interpretação de texto',3,2],['Química','Equilíbrio químico',2,4],['Biologia','1ª Lei de Mendel',0,4],['Biologia','Cadeias e teias alimentares',0,3]];
-SORT.de={rows:DE,mode:'desc',err:r=>r[2]+r[3],draw(){$('#desErr').innerHTML=sorted('de').map(r=>`<tr><td>${subj(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="cnt2 bad">${r[2]+r[3]}</td></tr>`).join('')}};
+SORT.de={rows:DE,mode:'desc',err:r=>r[2]+r[3],draw(){$('#desErr').innerHTML=sorted('de').map(r=>`<tr><td>${subj(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="cnt2 bad">${r[2]+r[3]}</td><td>${revBtn(r[0],r[1])}</td></tr>`).join('')}};
 $('#deSortW').innerHTML=sortBtns('de');SORT.de.draw();
 let desI=0;function des(i){desI=i;const d=DES[i];$('#desT').textContent=d[0];$('#desChart').innerHTML=line(d[1],d[2],{label:d[0]});$('#desBT').textContent=i===3?'Por gênero textual':'Por matéria';$('#desBars').innerHTML=hb(d[3]);}
 des(0);
@@ -1128,7 +1274,7 @@ $$('.aside>div').forEach(d=>{const h=d.firstElementChild;if(!h||h.tagName!=='H3'
 const NAVM=[['Início',[['m-alunos','supervisor_account','Meus alunos']]],['Trabalho',[['m-correcoes','edit_note','Correções','5'],['m-agenda','calendar_month','Agenda']]]];
 const navHTML=N=>N.map(([g,it])=>`<div class="grp"><p>${g}</p>${it.map(([r,i,t,b])=>`<a href="#${r}" data-n="${r}"><span class="ic">${i}</span>${t}${b==='pt'?'<span class="pt"></span>':b?`<span class="cnt">${b}</span>`:''}</a>`).join('')}</div>`).join('');
 const NAV_A=$('#nav').innerHTML;let modeM=null;
-function setMode(m){if(m===modeM)return;modeM=m;$('#app').classList.toggle('mentor',m);$('#nav').innerHTML=m?navHTML(NAVM):NAV_A;$('#area').textContent=m?'Área do mentor':'Área do aluno';
+function setMode_old(m){if(m===modeM)return;modeM=m;$('#app').classList.toggle('mentor',m);$('#nav').innerHTML=m?navHTML(NAVM):NAV_A;$('#area').textContent=m?'Área do mentor':'Área do aluno';
  $('#sfoot').innerHTML=m?'<a href="#principal"><span class="ic">visibility</span>Ver como aluno</a>':'<a href="#m-alunos"><span class="ic">supervisor_account</span>Ver como mentor</a>';
  $('#meBox').innerHTML=m?'<span class="av rf">RM</span><div><b>Rafael Mendes</b><span>Mentor</span></div>':'<span class="av">AM</span><div><b>Ana Martins</b><span>Medicina</span></div>';$('#meBox').href=m?'#m-alunos':'#ajustes'}
 document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-stu]');if(tr){if(tr.dataset.stu==='Ana Martins')location.hash='m-aluno';else toast('No protótipo, só a ficha da Ana está montada.')}});
@@ -1181,10 +1327,39 @@ function renderAG(){AG.sort((a,b)=>(a[0]+a[1]).localeCompare(b[0]+b[1]));$('#agL
 document.addEventListener('click',e=>{const r=e.target.closest('[data-ag]');if(r){AG.splice(+r.dataset.ag,1);renderAG();return}
  if(e.target.closest('#agAdd')){const d=$('#agD').value,i=$('#agI').value,f=$('#agF').value;if(!d||!i||!f)return;AG.push([d,i,f,'']);renderAG();toast('Horário livre adicionado. Os alunos liberados já podem marcar.')}});
 
-function route(){let r=location.hash.slice(1)||'principal';if(r==='mentor')r='m-alunos';if(!document.querySelector(`[data-r="${r}"]`))r='principal';setMode(r.startsWith('m-'));
+// ======== MODOS DO PROTÓTIPO ========
+const NAVAD=[['Início',[['a-alunos','supervisor_account','Alunos e mentores']]],['Sistema',[['a-config','settings','Configurações']]]];
+const ME={a:'<span class="av eq">EQ</span><div><b>Equipe</b><span>Admin</span></div>',m:'<span class="av rf">RM</span><div><b>Rafael Mendes</b><span>Mentor</span></div>',onb:'<span class="av c1">LA</span><div><b>Lucas Andrade</b><span>Primeiro acesso</span></div>',novo:'<span class="av c1">LA</span><div><b>Lucas Andrade</b><span>Medicina</span></div>',aluno:'<span class="av">AM</span><div><b>Ana Martins</b><span>Medicina</span></div>'};
+let curMode=null;
+function setMode2(md){if(md===curMode)return;curMode=md;const A=$('#app');A.classList.toggle('mentor',md==='m');A.classList.toggle('admin',md==='a');A.classList.toggle('onbm',md==='onb');
+ $('#nav').innerHTML=md==='m'?navHTML(NAVM):md==='a'?navHTML(NAVAD):NAV_A;
+ $('#area').textContent=md==='m'?'Área do mentor':md==='a'?'Administração':'Área do aluno';
+ $('#meBox').innerHTML=ME[md];$('#meBox').href=md==='m'?'#m-alunos':md==='a'?'#a-alunos':md==='onb'?'#o-inicio':'#ajustes';
+ $$('#sfoot a').forEach(a=>a.classList.toggle('on',a.dataset.pv===(md==='novo'?'onb':md)))}
+// primeiro acesso
+let oStep=1;
+function oGo(n){oStep=Math.max(1,Math.min(4,n));$$('[data-step]').forEach(p=>p.hidden=+p.dataset.step!==oStep);$$('#stp span').forEach((x,i)=>{x.classList.toggle('on',i+1===oStep);x.classList.toggle('ok',i+1<oStep);x.querySelector('b').textContent=i+1<oStep?'✓':i+1});$('#oBack').hidden=oStep===1;$('#oNext').textContent=oStep===4?'Ir para minha tela':'Continuar';window.scrollTo(0,0)}
+document.addEventListener('click',e=>{if(e.target.closest('#oNext')){if(oStep===4){location.hash='novo';setTimeout(()=>oGo(1),300)}else oGo(oStep+1)}if(e.target.closest('#oBack'))oGo(oStep-1);
+ const c=e.target.closest('.chk button');if(c){if(c.parentNode.id==='o4s')[...c.parentNode.children].forEach(b=>b.classList.toggle('on',b===c));else c.classList.toggle('on')}});
+function o3(){const t=+$('#o3t').value||0,a=+$('#o3a').value||0,p=t?Math.round(a/t*100):0;$('#o3p').textContent=p+'%';const cb=p>=60;$('#o3n').textContent=cb?'Com base':'Iniciante';$('#o3n').className='tag '+(cb?'ok':'or')}
+document.addEventListener('input',e=>{if(e.target.id==='o3t'||e.target.id==='o3a')o3()});
+// admin
+const MENS=[['RM','rf','Rafael Mendes'],['CD','c2','Camila Duarte'],['PN','c1','Pedro Nakamura'],['BL','c4','Beatriz Lopes']];
+const ADM=[['AM','','Ana Martins','Rafael Mendes','Iniciante → Com base','03/11'],['LS','c1','Lucas Silva','Rafael Mendes','Com base','10/10'],['JP','c2','Júlia Prado','Rafael Mendes','Iniciante','21/11'],['BR','c3','Bruno Reis','Rafael Mendes','Com base','02/09'],['MC','c4','Marina Costa','Rafael Mendes','Iniciante','15/11'],['GF','c1','Gabriel Fontes','Camila Duarte','Com base','18/08'],['HT','c2','Helena Toledo','Pedro Nakamura','Iniciante','27/10'],['IV','c3','Igor Vieira','','Iniciante','07/12']];
+let admF='';
+function renderAdm(){const cnt=m=>ADM.filter(a=>a[3]===m).length;
+ $('#admFil').innerHTML=[['','Todos'],...MENS.map(m=>[m[2],m[2].split(' ')[0]]),['—','Sem mentor']].map(([v,l])=>`<button class="${admF===v?'on':''}" data-af="${v}">${l}</button>`).join('');
+ $('#admTbl').innerHTML=ADM.filter(a=>!admF||(admF==='—'?!a[3]:a[3]===admF)).map((a,i)=>`<tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av s ${a[1]}">${a[0]}</span><b>${a[2]}</b></span></td><td class="sm">${a[3]||'<span class="tag bad">sem mentor</span>'}</td><td><span class="tag">${a[4]}</span></td><td class="mono">${a[5]}</td><td><button class="btn gh sm" data-tr="${ADM.indexOf(a)}">${a[3]?'Transferir':'Definir mentor'}</button></td></tr>`).join('');
+ $('#admMen').innerHTML=MENS.map(m=>`<div class="cmp"><span class="av xs ${m[1]}">${m[0]}</span><span class="sm g" style="flex:1">${m[2]}</span><span class="xs mut">${m[2]==='Rafael Mendes'?5:m[2]==='Camila Duarte'?6:m[2]==='Pedro Nakamura'?6:3} alunos</span></div>`).join('')}
+renderAdm();let trI=null;
+document.addEventListener('click',e=>{const f=e.target.closest('[data-af]');if(f){admF=f.dataset.af;renderAdm()}
+ const t=e.target.closest('[data-tr]');if(t){trI=+t.dataset.tr;const a=ADM[trI];$('#trSub').textContent=a[3]?`${a[2]} · mentor atual: ${a[3]}`:`${a[2]} · ainda sem mentor`;$('#trSel').innerHTML=MENS.filter(m=>m[2]!==a[3]).map(m=>`<option>${m[2]}</option>`).join('');$('#dlgTr').showModal()}
+ if(e.target.closest('#trOk')){const a=ADM[trI];a[3]=$('#trSel').value;renderAdm();$('#dlgTr').close();toast(`${a[2].split(' ')[0]} agora é aluno de ${a[3]}.`)}});
+
+function route(){let r=location.hash.slice(1)||'principal';if(r==='mentor')r='m-alunos';if(!document.querySelector(`[data-r="${r}"]`))r='principal';setMode2(r.startsWith('m-')?'m':r.startsWith('a-')?'a':r.startsWith('o-')?'onb':r==='novo'?'novo':'aluno');
   $$('[data-r]').forEach(s=>s.hidden=s.dataset.r!==r);
   $$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===r));
-  $('#tdate').style.visibility=r==='principal'?'hidden':'visible';
+  $('#tdate').style.visibility=r==='principal'||r==='novo'||r==='o-inicio'?'hidden':'visible';
   window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();hydrate();
 </script>
